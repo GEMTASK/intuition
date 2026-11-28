@@ -37,8 +37,5 @@
     "vite-plugin-dts": "^5.1.2",
     "vite-plugin-svgr": "^5.2.0",
     "vitest": "^5.1.2"
-  },
-  "peerDependencies": {
-    "@aws-sdk/client-s3": "^3.1179.0"
   }
 }
