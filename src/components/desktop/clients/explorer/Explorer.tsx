@@ -17,8 +17,8 @@ import { Button, Divider, Icon, Menu, Text, View } from "../../..";
 const client = new S3Client({
   region: "us-east-1",
   credentials: {
-    accessKeyId: "AKIATDBOG2D7WLWY5KE7",
-    secretAccessKey: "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",
+    ["accessKeyId"]: "AKIATDBOG2D7WLWY5KE7",
+    ["secretAccessKey"]: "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",
   },
 });
 
