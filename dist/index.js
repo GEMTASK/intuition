@@ -19169,14 +19169,7 @@ function b3() {
 	}), e[26] = n, e[27] = U), U;
 }
 // src/components/desktop/clients/explorer/Explorer.tsx
-var x3 = new N4({
-	region: "us-east-1",
-	credentials: {
-		accessKeyId: "AKIATDBOG2D7WLWY5KE7",
-		secretAccessKey: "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"
-	}
-});
-function S3(e) {
+function x3(e) {
 	let t = (0, G.c)(22), { name: n, path: r, level: i, children: a, selectedPath: o, onSelect: s } = e, c = i === void 0 ? 0 : i, l;
 	t[0] !== s || t[1] !== r ? (l = () => {
 		s?.(r);
@@ -19198,7 +19191,7 @@ function S3(e) {
 		children: m
 	}), t[9] = u, t[10] = m, t[11] = h) : h = t[11];
 	let g;
-	t[12] !== a || t[13] !== c || t[14] !== s || t[15] !== o ? (g = a?.filter(C3).map((e) => /* @__PURE__ */ (0, K.jsx)(S3, {
+	t[12] !== a || t[13] !== c || t[14] !== s || t[15] !== o ? (g = a?.filter(S3).map((e) => /* @__PURE__ */ (0, K.jsx)(x3, {
 		level: c + 1,
 		name: e.name,
 		path: e.path,
@@ -19211,10 +19204,10 @@ function S3(e) {
 	let v;
 	return t[19] !== h || t[20] !== _ ? (v = /* @__PURE__ */ (0, K.jsxs)(q, { children: [h, _] }), t[19] = h, t[20] = _, t[21] = v) : v = t[21], v;
 }
-function C3(e) {
+function S3(e) {
 	return e.type === "folder";
 }
-function w3(e) {
+function C3(e) {
 	let t = (0, G.c)(17), { detailsView: n, type: r, name: i, size: a } = e;
 	if (n) {
 		let e = r === "folder" ? F : M, n;
@@ -19258,7 +19251,7 @@ function w3(e) {
 		children: i
 	}), t[14] = i, t[15] = o, t[16] = s) : s = t[16], s;
 }
-function T3(e) {
+function w3(e) {
 	let t = (0, G.c)(5), { items: n } = e, r;
 	t[0] === Symbol.for("react.memo_cache_sentinel") ? (r = {
 		display: "grid",
@@ -19267,7 +19260,7 @@ function T3(e) {
 		gridAutoRows: "min-content"
 	}, t[0] = r) : r = t[0];
 	let i;
-	t[1] === n ? i = t[2] : (i = n && n.map(E3), t[1] = n, t[2] = i);
+	t[1] === n ? i = t[2] : (i = n && n.map(T3), t[1] = n, t[2] = i);
 	let a;
 	return t[3] === i ? a = t[4] : (a = /* @__PURE__ */ (0, K.jsx)(q, {
 		padding: "8px",
@@ -19275,16 +19268,16 @@ function T3(e) {
 		children: i
 	}), t[3] = i, t[4] = a), a;
 }
-function E3(e) {
+function T3(e) {
 	let { type: t, name: n, path: r, size: i } = e;
-	return /* @__PURE__ */ (0, K.jsx)(w3, {
+	return /* @__PURE__ */ (0, K.jsx)(C3, {
 		type: t,
 		name: n,
 		path: n,
 		size: i
 	}, r);
 }
-function D3(e) {
+function E3(e) {
 	let t = (0, G.c)(5), { items: n } = e, r;
 	t[0] === Symbol.for("react.memo_cache_sentinel") ? (r = {
 		display: "grid",
@@ -19293,7 +19286,7 @@ function D3(e) {
 		gridAutoRows: "min-content"
 	}, t[0] = r) : r = t[0];
 	let i;
-	t[1] === n ? i = t[2] : (i = n && n.map(O3), t[1] = n, t[2] = i);
+	t[1] === n ? i = t[2] : (i = n && n.map(D3), t[1] = n, t[2] = i);
 	let a;
 	return t[3] === i ? a = t[4] : (a = /* @__PURE__ */ (0, K.jsx)(q, {
 		padding: "8px",
@@ -19301,9 +19294,9 @@ function D3(e) {
 		children: i
 	}), t[3] = i, t[4] = a), a;
 }
-function O3(e) {
+function D3(e) {
 	let { type: t, name: n, path: r, size: i } = e;
-	return /* @__PURE__ */ (0, K.jsx)(w3, {
+	return /* @__PURE__ */ (0, K.jsx)(C3, {
 		detailsView: !0,
 		type: t,
 		name: n,
@@ -19311,7 +19304,7 @@ function O3(e) {
 		size: i
 	}, r);
 }
-function k3(e) {
+function O3(e) {
 	let t = (0, G.c)(7), { items: n } = e, r;
 	t[0] === Symbol.for("react.memo_cache_sentinel") ? (r = { paddingBottom: 8 }, t[0] = r) : r = t[0];
 	let i;
@@ -19333,14 +19326,14 @@ function k3(e) {
 		})]
 	}), t[2] = a) : a = t[2];
 	let o;
-	t[3] === n ? o = t[4] : (o = n?.map(A3), t[3] = n, t[4] = o);
+	t[3] === n ? o = t[4] : (o = n?.map(k3), t[3] = n, t[4] = o);
 	let s;
 	return t[5] === o ? s = t[6] : (s = /* @__PURE__ */ (0, K.jsxs)(q, { children: [a, /* @__PURE__ */ (0, K.jsx)(q, {
 		padding: "8px 0px",
 		children: o
 	})] }), t[5] = o, t[6] = s), s;
 }
-function A3(e) {
+function k3(e) {
 	let { name: t, path: n, size: r } = e;
 	return /* @__PURE__ */ (0, K.jsxs)(Y.Item, {
 		icon: F,
@@ -19359,35 +19352,19 @@ function A3(e) {
 		})]
 	}, n);
 }
-var j3 = {
-	Icon: T3,
-	List: T3,
-	Details: D3,
-	Table: k3
+var A3 = {
+	Icon: w3,
+	List: w3,
+	Details: E3,
+	Table: O3
 };
-function M3() {
-	let e = (0, G.c)(49), [t, n] = d(), [r, i] = d(), [a, o] = d(""), [s, c] = d("List"), u;
-	e[0] === Symbol.for("react.memo_cache_sentinel") ? (u = (e) => {
-		o(e);
-	}, e[0] = u) : u = e[0];
-	let f = u, p, m;
-	e[1] === a ? (p = e[2], m = e[3]) : (p = () => {
-		(async () => {
-			let e = new P4({
-				Bucket: "mike-austin",
-				Delimiter: "/",
-				Prefix: a
-			}), t = await x3.send(e), r = [...t.CommonPrefixes?.map(P3) ?? [], ...t.Contents?.filter((e) => e.Key !== a)?.map(N3) ?? []];
-			i(r);
-			let o = (e, t, n) => e?.map((e) => ({
-				...e,
-				children: e.path === t && e.children === void 0 ? n : o(e.children, t, n)
-			}));
-			n((e) => a === "" && e === void 0 ? r : o(e, a, r));
-		})();
-	}, m = [a], e[1] = a, e[2] = p, e[3] = m), l(p, m);
-	let h = j3[s], g;
-	e[4] === Symbol.for("react.memo_cache_sentinel") ? (g = /* @__PURE__ */ (0, K.jsx)(q, {
+function j3() {
+	let e = (0, G.c)(46), [t] = d(), [n] = d(), [r, i] = d(""), [a, o] = d("List"), s;
+	e[0] === Symbol.for("react.memo_cache_sentinel") ? (s = (e) => {
+		i(e);
+	}, e[0] = s) : s = e[0];
+	let c = s, l = A3[a], u;
+	e[1] === Symbol.for("react.memo_cache_sentinel") ? (u = /* @__PURE__ */ (0, K.jsx)(q, {
 		flex: !0,
 		align: "left",
 		fillColor: "panel",
@@ -19399,72 +19376,72 @@ function M3() {
 				minHeight: 32
 			}
 		})
-	}), e[4] = g) : g = e[4];
-	let _ = s === "Icon", v, y;
-	e[5] === Symbol.for("react.memo_cache_sentinel") ? (v = () => c("Icon"), y = {
+	}), e[1] = u) : u = e[1];
+	let f = a === "Icon", p, m;
+	e[2] === Symbol.for("react.memo_cache_sentinel") ? (p = () => o("Icon"), m = {
 		minWidth: 32,
 		minHeight: 32
-	}, e[5] = v, e[6] = y) : (v = e[5], y = e[6]);
-	let b;
-	e[7] === _ ? b = e[8] : (b = /* @__PURE__ */ (0, K.jsx)(rt, {
+	}, e[2] = p, e[3] = m) : (p = e[2], m = e[3]);
+	let h;
+	e[4] === f ? h = e[5] : (h = /* @__PURE__ */ (0, K.jsx)(rt, {
 		hover: !0,
 		icon: de,
-		solid: _,
-		onClick: v,
-		style: y
-	}), e[7] = _, e[8] = b);
-	let x = s === "List", S, C;
-	e[9] === Symbol.for("react.memo_cache_sentinel") ? (C = () => c("List"), S = {
+		solid: f,
+		onClick: p,
+		style: m
+	}), e[4] = f, e[5] = h);
+	let g = a === "List", _, v;
+	e[6] === Symbol.for("react.memo_cache_sentinel") ? (_ = () => o("List"), v = {
 		minWidth: 32,
 		minHeight: 32
-	}, e[9] = S, e[10] = C) : (S = e[9], C = e[10]);
-	let w;
-	e[11] === x ? w = e[12] : (w = /* @__PURE__ */ (0, K.jsx)(rt, {
+	}, e[6] = _, e[7] = v) : (_ = e[6], v = e[7]);
+	let y;
+	e[8] === g ? y = e[9] : (y = /* @__PURE__ */ (0, K.jsx)(rt, {
 		hover: !0,
 		icon: me,
-		solid: x,
-		onClick: C,
-		style: S
-	}), e[11] = x, e[12] = w);
-	let T = s === "Details", E, D;
-	e[13] === Symbol.for("react.memo_cache_sentinel") ? (E = () => c("Details"), D = {
+		solid: g,
+		onClick: _,
+		style: v
+	}), e[8] = g, e[9] = y);
+	let b = a === "Details", x, S;
+	e[10] === Symbol.for("react.memo_cache_sentinel") ? (x = () => o("Details"), S = {
 		minWidth: 32,
 		minHeight: 32
-	}, e[13] = E, e[14] = D) : (E = e[13], D = e[14]);
-	let O;
-	e[15] === T ? O = e[16] : (O = /* @__PURE__ */ (0, K.jsx)(rt, {
+	}, e[10] = x, e[11] = S) : (x = e[10], S = e[11]);
+	let C;
+	e[12] === b ? C = e[13] : (C = /* @__PURE__ */ (0, K.jsx)(rt, {
 		hover: !0,
 		icon: H,
-		solid: T,
-		onClick: E,
-		style: D
-	}), e[15] = T, e[16] = O);
-	let k = s === "Table", A, j;
-	e[17] === Symbol.for("react.memo_cache_sentinel") ? (A = () => c("Table"), j = {
+		solid: b,
+		onClick: x,
+		style: S
+	}), e[12] = b, e[13] = C);
+	let w = a === "Table", T, E;
+	e[14] === Symbol.for("react.memo_cache_sentinel") ? (T = () => o("Table"), E = {
 		minWidth: 32,
 		minHeight: 32
-	}, e[17] = A, e[18] = j) : (A = e[17], j = e[18]);
-	let M;
-	e[19] === k ? M = e[20] : (M = /* @__PURE__ */ (0, K.jsx)(rt, {
+	}, e[14] = T, e[15] = E) : (T = e[14], E = e[15]);
+	let D;
+	e[16] === w ? D = e[17] : (D = /* @__PURE__ */ (0, K.jsx)(rt, {
 		hover: !0,
 		icon: fe,
-		solid: k,
-		onClick: A,
-		style: j
-	}), e[19] = k, e[20] = M);
-	let N;
-	e[21] !== w || e[22] !== O || e[23] !== M || e[24] !== b ? (N = /* @__PURE__ */ (0, K.jsxs)(q, {
+		solid: w,
+		onClick: T,
+		style: E
+	}), e[16] = w, e[17] = D);
+	let O;
+	e[18] !== C || e[19] !== D || e[20] !== h || e[21] !== y ? (O = /* @__PURE__ */ (0, K.jsxs)(q, {
 		horizontal: !0,
 		fillColor: "panel",
 		children: [
-			b,
-			w,
-			O,
-			M
+			h,
+			y,
+			C,
+			D
 		]
-	}), e[21] = w, e[22] = O, e[23] = M, e[24] = b, e[25] = N) : N = e[25];
-	let P;
-	e[26] === Symbol.for("react.memo_cache_sentinel") ? (P = /* @__PURE__ */ (0, K.jsx)(q, {
+	}), e[18] = C, e[19] = D, e[20] = h, e[21] = y, e[22] = O) : O = e[22];
+	let k;
+	e[23] === Symbol.for("react.memo_cache_sentinel") ? (k = /* @__PURE__ */ (0, K.jsx)(q, {
 		flex: !0,
 		align: "right",
 		fillColor: "panel",
@@ -19476,99 +19453,79 @@ function M3() {
 				minHeight: 32
 			}
 		})
-	}), e[26] = P) : P = e[26];
-	let F;
-	e[27] === N ? F = e[28] : (F = /* @__PURE__ */ (0, K.jsxs)(q, {
+	}), e[23] = k) : k = e[23];
+	let A;
+	e[24] === O ? A = e[25] : (A = /* @__PURE__ */ (0, K.jsxs)(q, {
 		horizontal: !0,
 		border: "bottom",
 		padding: "8px",
 		spacing: "16px",
 		fillColor: "panel",
 		children: [
-			g,
-			N,
-			P
+			u,
+			O,
+			k
 		]
-	}), e[27] = N, e[28] = F);
-	let I;
-	e[29] === Symbol.for("react.memo_cache_sentinel") ? (I = { width: 160 }, e[29] = I) : I = e[29];
-	let L;
-	e[30] !== t || e[31] !== a ? (L = t && /* @__PURE__ */ (0, K.jsx)(S3, {
+	}), e[24] = O, e[25] = A);
+	let j;
+	e[26] === Symbol.for("react.memo_cache_sentinel") ? (j = { width: 160 }, e[26] = j) : j = e[26];
+	let M;
+	e[27] !== t || e[28] !== r ? (M = t && /* @__PURE__ */ (0, K.jsx)(x3, {
 		name: "/",
 		path: "",
 		children: t,
-		selectedPath: a,
-		onSelect: f
-	}), e[30] = t, e[31] = a, e[32] = L) : L = e[32];
-	let R;
-	e[33] === L ? R = e[34] : (R = /* @__PURE__ */ (0, K.jsx)(q, {
+		selectedPath: r,
+		onSelect: c
+	}), e[27] = t, e[28] = r, e[29] = M) : M = e[29];
+	let N;
+	e[30] === M ? N = e[31] : (N = /* @__PURE__ */ (0, K.jsx)(q, {
 		padding: "8px 0px",
-		style: I,
-		children: L
-	}), e[33] = L, e[34] = R);
-	let ee;
-	e[35] === Symbol.for("react.memo_cache_sentinel") ? (ee = /* @__PURE__ */ (0, K.jsx)(lt, {}), e[35] = ee) : ee = e[35];
-	let z;
-	e[36] !== h || e[37] !== r ? (z = /* @__PURE__ */ (0, K.jsx)(q, {
+		style: j,
+		children: M
+	}), e[30] = M, e[31] = N);
+	let P;
+	e[32] === Symbol.for("react.memo_cache_sentinel") ? (P = /* @__PURE__ */ (0, K.jsx)(lt, {}), e[32] = P) : P = e[32];
+	let F;
+	e[33] !== l || e[34] !== n ? (F = /* @__PURE__ */ (0, K.jsx)(q, {
 		flex: !0,
-		children: /* @__PURE__ */ (0, K.jsx)(h, { items: r })
-	}), e[36] = h, e[37] = r, e[38] = z) : z = e[38];
-	let V;
-	e[39] !== R || e[40] !== z ? (V = /* @__PURE__ */ (0, K.jsxs)(q, {
+		children: /* @__PURE__ */ (0, K.jsx)(l, { items: n })
+	}), e[33] = l, e[34] = n, e[35] = F) : F = e[35];
+	let I;
+	e[36] !== N || e[37] !== F ? (I = /* @__PURE__ */ (0, K.jsxs)(q, {
 		flex: !0,
 		horizontal: !0,
 		children: [
-			R,
-			ee,
-			z
+			N,
+			P,
+			F
 		]
-	}), e[39] = R, e[40] = z, e[41] = V) : V = e[41];
-	let U;
-	e[42] === Symbol.for("react.memo_cache_sentinel") ? (U = { marginBottom: -6 }, e[42] = U) : U = e[42];
-	let te;
-	e[43] === a ? te = e[44] : (te = /* @__PURE__ */ (0, K.jsx)(q, {
+	}), e[36] = N, e[37] = F, e[38] = I) : I = e[38];
+	let L;
+	e[39] === Symbol.for("react.memo_cache_sentinel") ? (L = { marginBottom: -6 }, e[39] = L) : L = e[39];
+	let R;
+	e[40] === r ? R = e[41] : (R = /* @__PURE__ */ (0, K.jsx)(q, {
 		border: "top",
 		padding: "8px",
 		fillColor: "panel",
 		children: /* @__PURE__ */ (0, K.jsxs)(J, {
 			light: !0,
 			fontSize: "12px",
-			innerStyle: U,
-			children: ["mike-austin.s3.amazonaws.com/", a]
+			innerStyle: L,
+			children: ["mike-austin.s3.amazonaws.com/", r]
 		})
-	}), e[43] = a, e[44] = te);
-	let W;
-	return e[45] !== F || e[46] !== V || e[47] !== te ? (W = /* @__PURE__ */ (0, K.jsxs)(q, {
+	}), e[40] = r, e[41] = R);
+	let ee;
+	return e[42] !== A || e[43] !== I || e[44] !== R ? (ee = /* @__PURE__ */ (0, K.jsxs)(q, {
 		flex: !0,
 		children: [
-			F,
-			V,
-			te
+			A,
+			I,
+			R
 		]
-	}), e[45] = F, e[46] = V, e[47] = te, e[48] = W) : W = e[48], W;
-}
-function N3(e) {
-	let { Key: t, Size: n } = e;
-	return {
-		type: "file",
-		name: t?.split("/").at(-1),
-		path: t,
-		size: n,
-		children: void 0
-	};
-}
-function P3(e) {
-	let { Prefix: t } = e;
-	return {
-		type: "folder",
-		name: t?.split("/").at(-2),
-		path: t,
-		size: 0,
-		children: void 0
-	};
+	}), e[42] = A, e[43] = I, e[44] = R, e[45] = ee) : ee = e[45], ee;
 }
 // src/components/desktop/clients/browser/Browser.tsx
-function F3(e) {
+function M3(e) {
 	let t = (0, G.c)(26), { args: n } = e, [r, i] = d(n?.url ?? "https://gemtask.github.io"), [a, o] = d(!1), s;
 	t[0] === Symbol.for("react.memo_cache_sentinel") ? (s = (e) => {
 		e.key === "Enter" && (e.preventDefault(), i(e.target.value));
@@ -19645,7 +19602,7 @@ function F3(e) {
 	t[4] === Symbol.for("react.memo_cache_sentinel") ? (p = {
 		minHeight: 32,
 		padding: "8px 10px"
-	}, m = () => o(I3), t[4] = p, t[5] = m) : (p = t[4], m = t[5]);
+	}, m = () => o(N3), t[4] = p, t[5] = m) : (p = t[4], m = t[5]);
 	let h;
 	t[6] !== a || t[7] !== f ? (h = /* @__PURE__ */ (0, K.jsx)(rt, {
 		hover: !0,
@@ -19709,11 +19666,11 @@ function F3(e) {
 		children: [l, w]
 	}), t[23] = w, t[24] = l, t[25] = T) : T = t[25], T;
 }
-function I3(e) {
+function N3(e) {
 	return !e;
 }
 // src/components/desktop/clients/calendar/Calendar.tsx
-var L3 = [
+var P3 = [
 	"Sun",
 	"Mon",
 	"Tue",
@@ -19721,7 +19678,7 @@ var L3 = [
 	"Thu",
 	"Fri",
 	"Sat"
-], R3 = () => {
+], F3 = () => {
 	let [e, t] = d(/* @__PURE__ */ new Date()), n = new Date(e.getFullYear(), e.getMonth(), 1).getDay(), r = new Date(e.getFullYear(), e.getMonth() + 1, 0).getDate();
 	return /* @__PURE__ */ (0, K.jsxs)(q, {
 		flex: !0,
@@ -19756,7 +19713,7 @@ var L3 = [
 						textAlign: "right",
 						paddingRight: 7
 					},
-					children: L3[t]?.toUpperCase()
+					children: P3[t]?.toUpperCase()
 				}, t))
 			})]
 		}), /* @__PURE__ */ (0, K.jsxs)(q, {
@@ -19781,7 +19738,7 @@ var L3 = [
 	});
 };
 // src/components/desktop/clients/markdown/Markdown.tsx
-function z3() {
+function I3() {
 	let e = (0, G.c)(1), t;
 	return e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = /* @__PURE__ */ (0, K.jsx)(q, {
 		flex: !0,
@@ -19790,7 +19747,7 @@ function z3() {
 	}), e[0] = t) : t = e[0], t;
 }
 // src/components/desktop/clients/eyes/Eyes.tsx
-var B3 = (e) => {
+var L3 = (e) => {
 	let t = (0, G.c)(29), n;
 	t[0] === e ? n = t[1] : ({...n} = e, t[0] = e, t[1] = n);
 	let r = u(null), [i, a] = d(0), [o, c] = d(0), [l, f] = d(0), [p, m] = d(0), h;
@@ -19873,7 +19830,7 @@ var B3 = (e) => {
 	}), t[26] = n, t[27] = L, t[28] = R) : R = t[28], R;
 };
 // src/components/desktop/clients/gemtask/DetailsTab.tsx
-function V3() {
+function R3() {
 	let e = (0, G.c)(1), t;
 	return e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = /* @__PURE__ */ (0, K.jsxs)(q, {
 		spacing: "16px",
@@ -19900,7 +19857,7 @@ function V3() {
 	}), e[0] = t) : t = e[0], t;
 }
 // src/components/desktop/clients/gemtask/CommentsTab.tsx
-function H3(e) {
+function z3(e) {
 	let t = (0, G.c)(11), n, r;
 	t[0] === e ? (n = t[1], r = t[2]) : ({children: n, ...r} = e, t[0] = e, t[1] = n, t[2] = r);
 	let i = n ? 16 : 0, a;
@@ -19925,7 +19882,7 @@ function H3(e) {
 		children: o
 	}), t[7] = r, t[8] = a, t[9] = o, t[10] = s) : s = t[10], s;
 }
-function U3() {
+function B3() {
 	let e = (0, G.c)(3), t, n;
 	e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = { paddingBottom: 0 }, n = /* @__PURE__ */ (0, K.jsx)(Tt, { imageOnly: !0 }), e[0] = t, e[1] = n) : (t = e[0], n = e[1]);
 	let r;
@@ -19947,7 +19904,7 @@ function U3() {
 		})]
 	}), e[2] = r) : r = e[2], r;
 }
-function W3(e) {
+function V3(e) {
 	let t = (0, G.c)(8), { replies: n } = e, r;
 	t[0] === Symbol.for("react.memo_cache_sentinel") ? (r = /* @__PURE__ */ (0, K.jsxs)(q, {
 		horizontal: !0,
@@ -19972,7 +19929,7 @@ function W3(e) {
 		children: /* @__PURE__ */ (0, K.jsx)(J, { children: "What color is the background?" })
 	}), t[2] = a) : a = t[2];
 	let o;
-	t[3] === n ? o = t[4] : (o = n.map(G3), t[3] = n, t[4] = o);
+	t[3] === n ? o = t[4] : (o = n.map(H3), t[3] = n, t[4] = o);
 	let s;
 	t[5] === Symbol.for("react.memo_cache_sentinel") ? (s = /* @__PURE__ */ (0, K.jsxs)(q, {
 		horizontal: !0,
@@ -20003,10 +19960,10 @@ function W3(e) {
 		]
 	}), t[6] = o, t[7] = c), c;
 }
-function G3(e) {
-	return /* @__PURE__ */ (0, K.jsx)(U3, {});
+function H3(e) {
+	return /* @__PURE__ */ (0, K.jsx)(B3, {});
 }
-function K3() {
+function U3() {
 	let e = (0, G.c)(5), t;
 	e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = { overflowY: "auto" }, e[0] = t) : t = e[0];
 	let n, r;
@@ -20026,9 +19983,9 @@ function K3() {
 			cornerRadius: "max",
 			children: "Add Comment"
 		})]
-	}), r = /* @__PURE__ */ (0, K.jsx)(H3, { children: "All Comments" }), e[1] = n, e[2] = r) : (n = e[1], r = e[2]);
+	}), r = /* @__PURE__ */ (0, K.jsx)(z3, { children: "All Comments" }), e[1] = n, e[2] = r) : (n = e[1], r = e[2]);
 	let i;
-	e[3] === Symbol.for("react.memo_cache_sentinel") ? (i = /* @__PURE__ */ (0, K.jsx)(W3, { replies: ["One", "Two"] }), e[3] = i) : i = e[3];
+	e[3] === Symbol.for("react.memo_cache_sentinel") ? (i = /* @__PURE__ */ (0, K.jsx)(V3, { replies: ["One", "Two"] }), e[3] = i) : i = e[3];
 	let a;
 	return e[4] === Symbol.for("react.memo_cache_sentinel") ? (a = /* @__PURE__ */ (0, K.jsxs)(q, {
 		flex: !0,
@@ -20039,14 +19996,14 @@ function K3() {
 			/* @__PURE__ */ (0, K.jsxs)(q, {
 				spacing: "8px",
 				fillColor: "gutter",
-				children: [i, /* @__PURE__ */ (0, K.jsx)(W3, { replies: [] })]
+				children: [i, /* @__PURE__ */ (0, K.jsx)(V3, { replies: [] })]
 			}),
-			/* @__PURE__ */ (0, K.jsx)(H3, {})
+			/* @__PURE__ */ (0, K.jsx)(z3, {})
 		]
 	}), e[4] = a) : a = e[4], a;
 }
 // src/components/desktop/clients/gemtask/UpdatesTab.tsx
-function q3() {
+function W3() {
 	let e = (0, G.c)(1), t;
 	return e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = /* @__PURE__ */ (0, K.jsx)(Ct, {
 		label: "Updates",
@@ -20092,7 +20049,7 @@ function q3() {
 	}), e[0] = t) : t = e[0], t;
 }
 // src/components/desktop/clients/gemtask/GEMTASK.tsx
-function J3(e) {
+function G3(e) {
 	let t = (0, G.c)(10), n, r;
 	t[0] === e ? (n = t[1], r = t[2]) : ({children: n, ...r} = e, t[0] = e, t[1] = n, t[2] = r);
 	let i;
@@ -20119,10 +20076,10 @@ function J3(e) {
 		children: o
 	}), t[7] = r, t[8] = o, t[9] = s) : s = t[9], s;
 }
-function Y3() {
+function K3() {
 	let e = (0, G.c)(7), [t, n] = d(!1), r;
 	e[0] === Symbol.for("react.memo_cache_sentinel") ? (r = () => {
-		n(X3);
+		n(q3);
 	}, e[0] = r) : r = e[0];
 	let i = r, a;
 	e[1] === Symbol.for("react.memo_cache_sentinel") ? (a = {
@@ -20169,15 +20126,15 @@ function Y3() {
 	}), /* @__PURE__ */ (0, K.jsx)(q, {
 		padding: "16px",
 		fillColor: "gutter",
-		children: /* @__PURE__ */ (0, K.jsxs)(dt, { children: [/* @__PURE__ */ (0, K.jsx)(Z3, { teamKeySeqId: "ENG-1" }), /* @__PURE__ */ (0, K.jsx)(Z3, { teamKeySeqId: "ENG-2" })] })
+		children: /* @__PURE__ */ (0, K.jsxs)(dt, { children: [/* @__PURE__ */ (0, K.jsx)(J3, { teamKeySeqId: "ENG-1" }), /* @__PURE__ */ (0, K.jsx)(J3, { teamKeySeqId: "ENG-2" })] })
 	})] }), e[3] = t, e[4] = s);
 	let c;
 	return e[5] === s ? c = e[6] : (c = /* @__PURE__ */ (0, K.jsxs)(q, { children: [o, s] }), e[5] = s, e[6] = c), c;
 }
-function X3(e) {
+function q3(e) {
 	return !e;
 }
-function Z3(e) {
+function J3(e) {
 	let t = (0, G.c)(12), { teamKeySeqId: n, selected: r, onItemSelect: i } = e, a;
 	t[0] !== i || t[1] !== n ? (a = () => {
 		i?.(n);
@@ -20300,7 +20257,7 @@ function Z3(e) {
 		children: [l, p]
 	}), t[9] = o, t[10] = s, t[11] = m) : m = t[11], m;
 }
-var Q3 = [
+var Y3 = [
 	{
 		teamKeySeqId: "ENG-0",
 		title: "ENG-0"
@@ -20321,12 +20278,12 @@ var Q3 = [
 		teamKeySeqId: "ENG-4",
 		title: "ENG-4"
 	}
-], $3 = [
+], X3 = [
 	{ title: "Sprint 1" },
 	{ title: "Sprint 2" },
 	{ title: "Sprint 3" }
 ];
-function e6() {
+function Z3() {
 	let e = (0, G.c)(30), [t, n] = d(null), r;
 	e[0] === Symbol.for("react.memo_cache_sentinel") ? (r = (e) => {
 		n(e);
@@ -20485,17 +20442,17 @@ function e6() {
 	let y;
 	e[10] === Symbol.for("react.memo_cache_sentinel") ? (y = { overflow: "scroll" }, e[10] = y) : y = e[10];
 	let b;
-	e[11] === Symbol.for("react.memo_cache_sentinel") ? (b = /* @__PURE__ */ (0, K.jsx)(J3, { children: "Active Sprints" }), e[11] = b) : b = e[11];
+	e[11] === Symbol.for("react.memo_cache_sentinel") ? (b = /* @__PURE__ */ (0, K.jsx)(G3, { children: "Active Sprints" }), e[11] = b) : b = e[11];
 	let x;
-	e[12] === Symbol.for("react.memo_cache_sentinel") ? (x = /* @__PURE__ */ (0, K.jsxs)(q, { children: [b, /* @__PURE__ */ (0, K.jsx)(q, { children: $3.map(t6) })] }), e[12] = x) : x = e[12];
+	e[12] === Symbol.for("react.memo_cache_sentinel") ? (x = /* @__PURE__ */ (0, K.jsxs)(q, { children: [b, /* @__PURE__ */ (0, K.jsx)(q, { children: X3.map(Q3) })] }), e[12] = x) : x = e[12];
 	let S;
-	e[13] === Symbol.for("react.memo_cache_sentinel") ? (S = /* @__PURE__ */ (0, K.jsx)(J3, { children: "Product Backlog" }), e[13] = S) : S = e[13];
+	e[13] === Symbol.for("react.memo_cache_sentinel") ? (S = /* @__PURE__ */ (0, K.jsx)(G3, { children: "Product Backlog" }), e[13] = S) : S = e[13];
 	let C;
 	e[14] === Symbol.for("react.memo_cache_sentinel") ? (C = { overflow: "hidden" }, e[14] = C) : C = e[14];
 	let w;
-	e[15] === t ? w = e[16] : (w = Q3.map((e, n) => {
+	e[15] === t ? w = e[16] : (w = Y3.map((e, n) => {
 		let { teamKeySeqId: r } = e;
-		return /* @__PURE__ */ (0, K.jsx)(Z3, {
+		return /* @__PURE__ */ (0, K.jsx)(J3, {
 			teamKeySeqId: r,
 			selected: r === t,
 			onItemSelect: i
@@ -20533,9 +20490,9 @@ function e6() {
 	let k;
 	e[22] === Symbol.for("react.memo_cache_sentinel") ? (k = /* @__PURE__ */ (0, K.jsx)(lt, {}), e[22] = k) : k = e[22];
 	let A;
-	e[23] === t ? A = e[24] : (A = Q3.find((e) => e.teamKeySeqId === t)?.title ?? "", e[23] = t, e[24] = A);
+	e[23] === t ? A = e[24] : (A = Y3.find((e) => e.teamKeySeqId === t)?.title ?? "", e[23] = t, e[24] = A);
 	let j;
-	e[25] === A ? j = e[26] : (j = /* @__PURE__ */ (0, K.jsx)(r6, { title: A }), e[25] = A, e[26] = j);
+	e[25] === A ? j = e[26] : (j = /* @__PURE__ */ (0, K.jsx)(e6, { title: A }), e[25] = A, e[26] = j);
 	let M;
 	return e[27] !== O || e[28] !== j ? (M = /* @__PURE__ */ (0, K.jsxs)(q, {
 		flex: !0,
@@ -20548,10 +20505,10 @@ function e6() {
 		]
 	}), e[27] = O, e[28] = j, e[29] = M) : M = e[29], M;
 }
-function t6(e, t) {
-	return /* @__PURE__ */ (0, K.jsx)(Y3, {}, t);
+function Q3(e, t) {
+	return /* @__PURE__ */ (0, K.jsx)(K3, {}, t);
 }
-var n6 = [
+var $3 = [
 	{
 		id: "item-overview-details",
 		title: "Details"
@@ -20565,8 +20522,8 @@ var n6 = [
 		title: "Updates"
 	}
 ];
-function r6(e) {
-	let t = (0, G.c)(42), { title: n } = e, [r, i] = d(0), a = i6, o;
+function e6(e) {
+	let t = (0, G.c)(42), { title: n } = e, [r, i] = d(0), a = t6, o;
 	t[0] === Symbol.for("react.memo_cache_sentinel") ? (o = (e) => {
 		i(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.scrollWidth - e.currentTarget.clientWidth) * 2));
 	}, t[0] = o) : o = t[0];
@@ -20647,7 +20604,7 @@ function r6(e) {
 	t[12] === r ? y = t[13] : (y = /* @__PURE__ */ (0, K.jsx)(jt, {
 		selectedTabIndex: r,
 		onTabSelect: v,
-		children: n6
+		children: $3
 	}), t[12] = r, t[13] = y);
 	let x;
 	t[14] !== y || t[15] !== _ ? (x = /* @__PURE__ */ (0, K.jsxs)(q, {
@@ -20675,7 +20632,7 @@ function r6(e) {
 		scrollSnapAlign: "start"
 	}, t[18] = C) : C = t[18];
 	let w;
-	t[19] === r ? w = t[20] : (w = r === 0 && /* @__PURE__ */ (0, K.jsx)(V3, {}), t[19] = r, t[20] = w);
+	t[19] === r ? w = t[20] : (w = r === 0 && /* @__PURE__ */ (0, K.jsx)(R3, {}), t[19] = r, t[20] = w);
 	let T;
 	t[21] === w ? T = t[22] : (T = /* @__PURE__ */ (0, K.jsx)(q, {
 		id: "item-overview-details",
@@ -20693,7 +20650,7 @@ function r6(e) {
 		scrollSnapAlign: "start"
 	}, t[24] = D) : D = t[24];
 	let O;
-	t[25] === r ? O = t[26] : (O = r === 1 && /* @__PURE__ */ (0, K.jsx)(K3, {}), t[25] = r, t[26] = O);
+	t[25] === r ? O = t[26] : (O = r === 1 && /* @__PURE__ */ (0, K.jsx)(U3, {}), t[25] = r, t[26] = O);
 	let k;
 	t[27] === O ? k = t[28] : (k = /* @__PURE__ */ (0, K.jsx)(q, {
 		id: "item-overview-comments",
@@ -20710,7 +20667,7 @@ function r6(e) {
 		scrollSnapAlign: "start"
 	}, t[30] = j) : j = t[30];
 	let M;
-	t[31] === r ? M = t[32] : (M = r === 2 && /* @__PURE__ */ (0, K.jsx)(q3, {}), t[31] = r, t[32] = M);
+	t[31] === r ? M = t[32] : (M = r === 2 && /* @__PURE__ */ (0, K.jsx)(W3, {}), t[31] = r, t[32] = M);
 	let N;
 	t[33] === M ? N = t[34] : (N = /* @__PURE__ */ (0, K.jsx)(q, {
 		id: "item-overview-updates",
@@ -20738,10 +20695,10 @@ function r6(e) {
 		children: [x, P]
 	}), t[39] = x, t[40] = P, t[41] = F) : F = t[41], F;
 }
-function i6(e) {
-	document.querySelector(`#${n6[e]?.id}`)?.scrollIntoView();
+function t6(e) {
+	document.querySelector(`#${$3[e]?.id}`)?.scrollIntoView();
 }
-function a6() {
+function n6() {
 	let e = (0, G.c)(5), t;
 	e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = { minHeight: 0 }, e[0] = t) : t = e[0];
 	let n;
@@ -20794,12 +20751,12 @@ function a6() {
 			flex: !0,
 			horizontal: !0,
 			style: { minHeight: 0 },
-			children: /* @__PURE__ */ (0, K.jsx)(e6, {})
+			children: /* @__PURE__ */ (0, K.jsx)(Z3, {})
 		})]
 	}), e[4] = a) : a = e[4], a;
 }
 // src/components/desktop/clients.tsx
-var o6 = {
+var r6 = {
 	"lets-code": "https://code.mike-austin.com/lets-code",
 	asteroids: "https://editor.p5js.org/mike_ekim1024/full/q8nWdZV0U",
 	fountain: "https://code.mike-austin.com/fountain",
@@ -20815,15 +20772,15 @@ var o6 = {
 	"imploding-sphere": "https://editor.p5js.org/mike_ekim1024/full/shcbRaIS8",
 	"virtual-machine": "https://mike-austin.com/react-desktop-old/clients/vmachine"
 };
-function s6(e) {
-	let t = (0, G.c)(2), { name: n } = e, r = o6[n], i;
+function i6(e) {
+	let t = (0, G.c)(2), { name: n } = e, r = r6[n], i;
 	return t[0] === r ? i = t[1] : (i = /* @__PURE__ */ (0, K.jsx)(q, {
 		flex: !0,
 		as: "iframe",
 		src: r
 	}), t[0] = r, t[1] = i), i;
 }
-var c6 = {
+var a6 = {
 	about: {
 		icon: E,
 		title: "About",
@@ -20840,7 +20797,7 @@ var c6 = {
 			width: 360,
 			height: 330
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(R3, {})
+		client: /* @__PURE__ */ (0, K.jsx)(F3, {})
 	},
 	clock: {
 		icon: D,
@@ -20876,7 +20833,7 @@ var c6 = {
 			width: 255,
 			height: 165
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(B3, {})
+		client: /* @__PURE__ */ (0, K.jsx)(L3, {})
 	},
 	styleguide: {
 		icon: re,
@@ -20894,7 +20851,7 @@ var c6 = {
 			width: 800,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(z3, {})
+		client: /* @__PURE__ */ (0, K.jsx)(I3, {})
 	},
 	"bestest-movies-ever": {
 		icon: N,
@@ -20903,7 +20860,7 @@ var c6 = {
 			width: 960,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "bestest-movies-ever" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "bestest-movies-ever" })
 	},
 	"virtual-stereo": {
 		icon: ne,
@@ -20912,7 +20869,7 @@ var c6 = {
 			width: 1500,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "virtual-stereo" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "virtual-stereo" })
 	},
 	"s3-explorer": {
 		icon: F,
@@ -20921,7 +20878,7 @@ var c6 = {
 			width: 675,
 			height: 525
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(M3, {})
+		client: /* @__PURE__ */ (0, K.jsx)(j3, {})
 	},
 	"ft86-part-picker": {
 		icon: S,
@@ -20930,7 +20887,7 @@ var c6 = {
 			width: 1056,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "ft86-part-picker" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "ft86-part-picker" })
 	},
 	"strategic-asteroids": {
 		icon: I,
@@ -20939,7 +20896,7 @@ var c6 = {
 			width: 800,
 			height: 872
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "asteroids" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "asteroids" })
 	},
 	"react-asteroids": {
 		icon: I,
@@ -20948,7 +20905,7 @@ var c6 = {
 			width: 1400,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "react-asteroids" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "react-asteroids" })
 	},
 	browser: {
 		icon: R,
@@ -20957,7 +20914,7 @@ var c6 = {
 			width: 1500,
 			height: 1100
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(F3, {})
+		client: /* @__PURE__ */ (0, K.jsx)(M3, {})
 	},
 	"p5-lets-code": {
 		icon: O,
@@ -20966,7 +20923,7 @@ var c6 = {
 			width: 1680,
 			height: 1100
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "lets-code" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "lets-code" })
 	},
 	"p5-fountain": {
 		icon: O,
@@ -20975,7 +20932,7 @@ var c6 = {
 			width: 1680,
 			height: 1100
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "fountain" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "fountain" })
 	},
 	"p5-asteroids": {
 		icon: O,
@@ -20984,7 +20941,7 @@ var c6 = {
 			width: 1680,
 			height: 1100
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "strategic-asteroids" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "strategic-asteroids" })
 	},
 	"p5-snake": {
 		icon: I,
@@ -20993,7 +20950,7 @@ var c6 = {
 			width: 400,
 			height: 473
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "snake" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "snake" })
 	},
 	"p5-bounce": {
 		icon: ee,
@@ -21002,7 +20959,7 @@ var c6 = {
 			width: 720,
 			height: 473
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "bounce" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "bounce" })
 	},
 	"p5-segments": {
 		icon: ee,
@@ -21011,7 +20968,7 @@ var c6 = {
 			width: 710,
 			height: 473
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "segments" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "segments" })
 	},
 	"vector-draw": {
 		icon: se,
@@ -21020,7 +20977,7 @@ var c6 = {
 			width: 1340,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "vector-draw" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "vector-draw" })
 	},
 	"imploding-sphere": {
 		icon: ee,
@@ -21029,7 +20986,7 @@ var c6 = {
 			width: 800,
 			height: 872
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "imploding-sphere" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "imploding-sphere" })
 	},
 	"virtual-machine": {
 		icon: _,
@@ -21038,7 +20995,7 @@ var c6 = {
 			width: 435,
 			height: 870
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(s6, { name: "virtual-machine" })
+		client: /* @__PURE__ */ (0, K.jsx)(i6, { name: "virtual-machine" })
 	},
 	gemtask: {
 		icon: L,
@@ -21047,7 +21004,7 @@ var c6 = {
 			width: 1600,
 			height: 900
 		},
-		client: /* @__PURE__ */ (0, K.jsx)(a6, {})
+		client: /* @__PURE__ */ (0, K.jsx)(n6, {})
 	}
 };
-export { Tt as Avatar, rt as Button, gt as Checkbox, kt as Chip, tl as Desktop, lt as Divider, St as Form, Qe as Icon, ot as Input, Ct as Label, dt as List, Rc as Markdown, Y as Menu, Hc as Modal, Bc as Page, pt as Popover, vt as Select, jt as Tabs, J as Text, ct as Toggle, q as View, c6 as clients };
+export { Tt as Avatar, rt as Button, gt as Checkbox, kt as Chip, tl as Desktop, lt as Divider, St as Form, Qe as Icon, ot as Input, Ct as Label, dt as List, Rc as Markdown, Y as Menu, Hc as Modal, Bc as Page, pt as Popover, vt as Select, jt as Tabs, J as Text, ct as Toggle, q as View, a6 as clients };

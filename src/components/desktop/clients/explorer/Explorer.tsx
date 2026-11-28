@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
+// import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
 import {
   FileIcon,
   FolderIcon,
@@ -14,13 +14,13 @@ import {
 
 import { Button, Divider, Icon, Menu, Text, View } from "../../..";
 
-const client = new S3Client({
-  region: "us-east-1",
-  credentials: {
-    accessKeyId: "AKIATDBOG2D7WLWY5KE7",
-    secretAccessKey: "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",
-  },
-});
+// const client = new S3Client({
+//   region: "us-east-1",
+//   credentials: {
+//     accessKeyId: "AKIATDBOG2D7WLWY5KE7",
+//     secretAccessKey: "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",
+//   },
+// });
 
 function Folder({
   name,
@@ -86,7 +86,12 @@ function File({
 }) {
   if (detailsView) {
     return (
-      <Button hover icon={type === "folder" ? FolderIcon : FileIcon} padding="8px 12px" align="top left">
+      <Button
+        hover
+        icon={type === "folder" ? FolderIcon : FileIcon}
+        padding="8px 12px"
+        align="top left"
+      >
         <View spacing="8px">
           <Text style={{ textAlign: "left" }}>{name}</Text>
           <Text light fontSize="12px" style={{ textAlign: "left" }}>
@@ -98,7 +103,12 @@ function File({
   }
 
   return (
-    <Button hover icon={type === "folder" ? FolderIcon : FileIcon} padding="8px 12px" align="top left">
+    <Button
+      hover
+      icon={type === "folder" ? FolderIcon : FileIcon}
+      padding="8px 12px"
+      align="top left"
+    >
       {name}
     </Button>
   );
@@ -132,7 +142,9 @@ function List({ items }: { items: Branch[] | undefined }) {
       }}
     >
       {items &&
-        items.map(({ type, name, path, size }) => <File key={path} type={type} name={name} path={name} size={size} />)}
+        items.map(({ type, name, path, size }) => (
+          <File key={path} type={type} name={name} path={name} size={size} />
+        ))}
     </View>
   );
 }
@@ -200,59 +212,59 @@ function Explorer() {
     setSelectedPath(path);
   };
 
-  useLayoutEffect(() => {
-    (async () => {
-      const command = new ListObjectsV2Command({
-        Bucket: "mike-austin",
-        Delimiter: "/",
-        Prefix: selectedPath,
-      });
+  // useLayoutEffect(() => {
+  //   (async () => {
+  //     const command = new ListObjectsV2Command({
+  //       Bucket: "mike-austin",
+  //       Delimiter: "/",
+  //       Prefix: selectedPath,
+  //     });
 
-      const data = await client.send(command);
+  //     const data = await client.send(command);
 
-      const files = [
-        ...(data.CommonPrefixes?.map(({ Prefix }) => ({
-          type: "folder" as const,
-          name: Prefix?.split("/").at(-2) as string,
-          path: Prefix as string,
-          size: 0,
-          children: undefined,
-        })) ?? []),
-        ...(data.Contents?.filter((file) => file.Key !== selectedPath)?.map(({ Key, Size }) => ({
-          type: "file" as const,
-          name: Key?.split("/").at(-1) as string,
-          path: Key as string,
-          size: Size as number,
-          children: undefined,
-        })) ?? []),
-      ];
+  //     const files = [
+  //       ...(data.CommonPrefixes?.map(({ Prefix }) => ({
+  //         type: "folder" as const,
+  //         name: Prefix?.split("/").at(-2) as string,
+  //         path: Prefix as string,
+  //         size: 0,
+  //         children: undefined,
+  //       })) ?? []),
+  //       ...(data.Contents?.filter((file) => file.Key !== selectedPath)?.map(({ Key, Size }) => ({
+  //         type: "file" as const,
+  //         name: Key?.split("/").at(-1) as string,
+  //         path: Key as string,
+  //         size: Size as number,
+  //         children: undefined,
+  //       })) ?? []),
+  //     ];
 
-      setData(files);
+  //     setData(files);
 
-      const updateItem = (
-        children: Branch[] | undefined,
-        selectedPath: string,
-        files: Branch[],
-      ): Branch[] | undefined => {
-        return children?.map((child) => ({
-          ...child,
-          children:
-            child.path === selectedPath && child.children === undefined
-              ? files
-              : updateItem(child.children, selectedPath, files),
-        }));
-      };
+  //     const updateItem = (
+  //       children: Branch[] | undefined,
+  //       selectedPath: string,
+  //       files: Branch[],
+  //     ): Branch[] | undefined => {
+  //       return children?.map((child) => ({
+  //         ...child,
+  //         children:
+  //           child.path === selectedPath && child.children === undefined
+  //             ? files
+  //             : updateItem(child.children, selectedPath, files),
+  //       }));
+  //     };
 
-      // Merge / remove
+  //     // Merge / remove
 
-      setRootData((foldersData) => {
-        const updatedData =
-          selectedPath === "" && foldersData === undefined ? files : updateItem(foldersData, selectedPath, files);
+  //     setRootData((foldersData) => {
+  //       const updatedData =
+  //         selectedPath === "" && foldersData === undefined ? files : updateItem(foldersData, selectedPath, files);
 
-        return updatedData;
-      });
-    })();
-  }, [selectedPath]);
+  //       return updatedData;
+  //     });
+  //   })();
+  // }, [selectedPath]);
 
   const ViewComponent = Views[selectedView];
 
@@ -305,7 +317,13 @@ function Explorer() {
       <View flex horizontal>
         <View padding="8px 0px" style={{ width: 160 }}>
           {foldersData && (
-            <Folder name="/" path="" children={foldersData} selectedPath={selectedPath} onSelect={handleItemSelect} />
+            <Folder
+              name="/"
+              path=""
+              children={foldersData}
+              selectedPath={selectedPath}
+              onSelect={handleItemSelect}
+            />
           )}
         </View>
         <Divider />
