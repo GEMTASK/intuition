@@ -1,12 +1,9 @@
 import React, { useContext, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import type { Align } from "../../types/Align";
-import type { Padding } from "../../types/Padding";
-import type { Delegate } from "../../types/Delegate";
-import type { Color } from "../../types/Color";
+import type { Delegate, Align, Color, Padding } from "../../types";
 
-import styles from "./View.module.scss";
+import styles from "./View.module.css";
 import fillColorStyles from "../../styles/fillColor.module.scss";
 import paddingStyles from "../../styles/padding.module.scss";
 import spacingStyles from "../../styles/spacing.module.scss";
@@ -17,11 +14,11 @@ import alignVerticalStyles from "../../styles/alignVertical.module.scss";
 import borderColorStyles from "../../styles/borderColor.module.scss";
 
 type ViewContext = {
-  parentFillColor?: false | Color,
+  parentFillColor?: false | Color;
 };
 
 const ViewContext = React.createContext<ViewContext>({
-  parentFillColor: undefined
+  parentFillColor: undefined,
 });
 
 function View<TDelegate extends React.ElementType = "div">({
@@ -52,31 +49,34 @@ function View<TDelegate extends React.ElementType = "div">({
   className,
   children,
   ...props
-}: Delegate<{
-  as?: TDelegate,
-  flex?: boolean,
-  wrap?: boolean,
-  horizontal?: boolean,
-  absolute?: boolean,
-  sticky?: boolean,
-  active?: boolean,
-  opacityOnPress?: boolean,
-  zIndex?: 1 | 2 | 3,
-  shadow?: boolean | "light" | "heavy",
-  cursor?: "pointer",
-  padding?: Padding,
-  spacing?: Padding,
-  border?: boolean | "top" | "bottom" | "left" | "right" | "top bottom" | "none",
-  borderOnFocus?: boolean,
-  negativeBorder?: boolean,
-  align?: Align,
-  fillColor?: false | Color,
-  borderColor?: Color,
-  cornerRadius?: "0px" | "2px" | "4px" | "max",
-  tooltip?: React.ReactNode,
-  tooltipAnchor?: "top" | "right" | "left" | "bottom" | "top right",
-  tooltipOffset?: number,
-}, TDelegate>) {
+}: Delegate<
+  {
+    as?: TDelegate;
+    flex?: boolean;
+    wrap?: boolean;
+    horizontal?: boolean;
+    absolute?: boolean;
+    sticky?: boolean;
+    active?: boolean;
+    opacityOnPress?: boolean;
+    zIndex?: 1 | 2 | 3;
+    shadow?: boolean | "light" | "heavy";
+    cursor?: "pointer";
+    padding?: Padding;
+    spacing?: Padding;
+    border?: boolean | "top" | "bottom" | "left" | "right" | "top bottom" | "none";
+    borderOnFocus?: boolean;
+    negativeBorder?: boolean;
+    align?: Align;
+    fillColor?: false | Color;
+    borderColor?: Color;
+    cornerRadius?: "0px" | "2px" | "4px" | "max";
+    tooltip?: React.ReactNode;
+    tooltipAnchor?: "top" | "right" | "left" | "bottom" | "top right";
+    tooltipOffset?: number;
+  },
+  TDelegate
+>) {
   const [isTooltipVisible, setIstooltipVisible] = useState(false);
   const viewElementRef = useRef<HTMLDivElement>(null);
   const tooltipElementRef = useRef<HTMLDivElement>(null);
@@ -133,19 +133,18 @@ function View<TDelegate extends React.ElementType = "div">({
     border && borderStyles[border === true ? "top_right_bottom_left" : border.replace(/ /, "_")],
     borderOnFocus && styles.borderOnFocus,
     negativeBorder && borderStyles.negative,
-    align && (
-      horizontal
-        ? alignHorizontalStyles[align.replace(/ /, "_")]
-        : alignVerticalStyles[align.replace(/ /, "_")]
-    ),
+    align &&
+      (horizontal ? alignHorizontalStyles[align.replace(/ /, "_")] : alignVerticalStyles[align.replace(/ /, "_")]),
     fillColor && fillColorStyles[fillColor],
     cornerRadius && cornerRadiusStyles[`_${cornerRadius}`],
     borderColor && borderColorStyles[borderColor],
-    className
-  ].filter(className => className).join(" ");
+    className,
+  ]
+    .filter((className) => className)
+    .join(" ");
 
   const viewContextValue = {
-    parentFillColor: fillColor || parentFillColor
+    parentFillColor: fillColor || parentFillColor,
   };
 
   const overlayElement = document.querySelector("#overlay");
@@ -169,15 +168,11 @@ function View<TDelegate extends React.ElementType = "div">({
           {children}
         </Component>
       </ViewContext>
-      {isTooltipVisible && overlayElement && (
-        createPortal(tooltipContent, overlayElement)
-      )}
+      {isTooltipVisible && overlayElement && createPortal(tooltipContent, overlayElement)}
     </>
   );
 }
 
-export {
-  ViewContext
-};
+export { ViewContext };
 
 export default View;

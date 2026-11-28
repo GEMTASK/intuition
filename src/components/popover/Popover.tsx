@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/refs */
 
-import React, { useEffect, useImperativeHandle, useLayoutEffect, useRef } from "react";
+import React, { useImperativeHandle, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import type { Delegate } from "../../types/Delegate";
-import { View } from "..";
+
+import View from "../view";
 
 function Popover({
   ref,
@@ -16,17 +17,22 @@ function Popover({
   children,
   style,
   ...props
-}: Delegate<{
-  content: React.ReactNode,
-  isVisible: boolean,
-  anchor?: "bottom left" | "bottom right" | "top right",
-  offsetTop?: number,
-  noPortal?: boolean,
-  children: React.ReactElement<{
-    ref: React.RefObject<HTMLDivElement | null>,
-    opacityOnPress?: boolean,
-  }> | boolean,
-}, typeof View<"div">>) {
+}: Delegate<
+  {
+    content: React.ReactNode;
+    isVisible: boolean;
+    anchor?: "bottom left" | "bottom right" | "top right";
+    offsetTop?: number;
+    noPortal?: boolean;
+    children:
+      | React.ReactElement<{
+          ref: React.RefObject<HTMLDivElement | null>;
+          opacityOnPress?: boolean;
+        }>
+      | boolean;
+  },
+  typeof View<"div">
+>) {
   const childElementRef = useRef<HTMLDivElement>(null);
   const popoverElementRef = useRef<HTMLDivElement>(null);
 
@@ -84,27 +90,24 @@ function Popover({
 
   return (
     <>
-      {React.isValidElement(onlyChild) && React.cloneElement(onlyChild, {
-        ref: childElementRef,
-        // ref: (node: HTMLDivElement | null) => {
-        //   const ref = onlyChild.props.ref as React.RefCallback<HTMLDivElement> | React.RefObject<HTMLDivElement>;
+      {React.isValidElement(onlyChild) &&
+        React.cloneElement(onlyChild, {
+          ref: childElementRef,
+          // ref: (node: HTMLDivElement | null) => {
+          //   const ref = onlyChild.props.ref as React.RefCallback<HTMLDivElement> | React.RefObject<HTMLDivElement>;
 
-        //   if (typeof ref === "function") {
-        //     ref(node);
-        //   } else if (ref && node !== null) {
-        //     ref.current = node;
-        //   }
+          //   if (typeof ref === "function") {
+          //     ref(node);
+          //   } else if (ref && node !== null) {
+          //     ref.current = node;
+          //   }
 
-        //   childElementRef.current = node;
-        // },
-        opacityOnPress: true
-      })}
-      {noPortal && isVisible && overlayElement && (
-        popoverContent
-      )}
-      {!noPortal && isVisible && overlayElement && createPortal((
-        popoverContent
-      ), overlayElement)}
+          //   childElementRef.current = node;
+          // },
+          opacityOnPress: true,
+        })}
+      {noPortal && isVisible && overlayElement && popoverContent}
+      {!noPortal && isVisible && overlayElement && createPortal(popoverContent, overlayElement)}
     </>
   );
 }

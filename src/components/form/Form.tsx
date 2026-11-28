@@ -1,22 +1,21 @@
 import React, { createContext, useContext } from "react";
 
-import type { Delegate } from "../../types/Delegate";
-import type { FieldValue } from "../../types/FieldValue";
+import type { Delegate, FieldValue } from "../../types";
 
 import { View } from "..";
 
-function noop() { }
+function noop() {}
 
 type FormContext = {
-  fields: Record<string, FieldValue>,
-  placeholders?: Record<string, string>,
-  onFieldChange: (name: string, value: FieldValue) => void,
+  fields: Record<string, FieldValue>;
+  placeholders?: Record<string, string>;
+  onFieldChange: (name: string, value: FieldValue) => void;
 };
 
 const FormContext = createContext<FormContext>({
   fields: {},
   placeholders: {},
-  onFieldChange: () => undefined
+  onFieldChange: () => undefined,
 });
 
 //
@@ -25,14 +24,14 @@ const FormContext = createContext<FormContext>({
 
 function FormField({
   name,
-  children
+  children,
 }: {
-  name: string,
+  name: string;
   children: React.ReactElement<{
-    value: FieldValue,
-    placeholder: string,
-    onValueChange: (value: FieldValue) => void,
-  }>,
+    value: FieldValue;
+    placeholder: string;
+    onValueChange: (value: FieldValue) => void;
+  }>;
 }) {
   const { fields, placeholders, onFieldChange } = useContext(FormContext);
 
@@ -43,26 +42,29 @@ function FormField({
   const onlyChild = React.Children.only(children);
 
   return (
-    React.isValidElement(onlyChild) && React.cloneElement(onlyChild, {
+    React.isValidElement(onlyChild) &&
+    React.cloneElement(onlyChild, {
       value: fields[name],
       placeholder: placeholders?.[name] ?? onlyChild.props.placeholder,
-      onValueChange: handleValueChange
+      onValueChange: handleValueChange,
     })
   );
 }
 
-FormField.withComponent = <TProps extends object>(Component: React.ComponentType<TProps>) => ({
-  name,
-  ...props
-}: {
-  name: string,
-} & TProps) => {
-  return (
-    <Form.Field name={name}>
-      <Component name={name} {...props as TProps} />
-    </Form.Field>
-  );
-};
+FormField.withComponent =
+  <TProps extends object>(Component: React.ComponentType<TProps>) =>
+  ({
+    name,
+    ...props
+  }: {
+    name: string;
+  } & TProps) => {
+    return (
+      <Form.Field name={name}>
+        <Component name={name} {...(props as TProps)} />
+      </Form.Field>
+    );
+  };
 
 //
 // Form
@@ -74,15 +76,18 @@ function Form({
   placeholders,
   onFieldChange = noop,
   ...props
-}: Delegate<{
-  fields: Record<string, FieldValue>,
-  placeholders?: Record<string, string>,
-  onFieldChange?: (name: string, value: FieldValue) => void,
-}, typeof View<"form">>) {
+}: Delegate<
+  {
+    fields: Record<string, FieldValue>;
+    placeholders?: Record<string, string>;
+    onFieldChange?: (name: string, value: FieldValue) => void;
+  },
+  typeof View<"form">
+>) {
   const formContextValue = {
     fields,
     placeholders,
-    onFieldChange
+    onFieldChange,
   };
 
   return (

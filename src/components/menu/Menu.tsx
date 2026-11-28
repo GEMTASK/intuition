@@ -1,24 +1,28 @@
 import React, { cloneElement, isValidElement, useCallback, useEffect, useRef, useState } from "react";
 
 import type { Delegate } from "../../types/Delegate";
-import { Button, Divider, Popover, Text, View } from "..";
 
-function MenuGroup({
-  label
-}: {
-  label: string,
-}) {
+import View from "../view";
+import Text from "../text";
+import Button from "../button";
+import Popover from "../popover";
+import Divider from "../divider";
+
+function MenuGroup({ label }: { label: string }) {
   return (
-    <Text light caps style={{ margin: "8px 12px" }} innerStyle={{ fontSize: 11, lineHeight: "17px", whiteSpace: "nowrap" }}>
+    <Text
+      light
+      caps
+      style={{ margin: "8px 12px" }}
+      innerStyle={{ fontSize: 11, lineHeight: "17px", whiteSpace: "nowrap" }}
+    >
       {label}
     </Text>
   );
 }
 
 function MenuDivider() {
-  return (
-    <Divider style={{ margin: "8px 12px" }} />
-  );
+  return <Divider style={{ margin: "8px 12px" }} />;
 }
 
 //
@@ -33,11 +37,14 @@ function MenuItem({
   onClick,
   onSelect,
   ...props
-}: Delegate<{
-  title?: React.ComponentProps<typeof Button>["children"],
-  value?: string | number,
-  onSelect?: (value: string | number | undefined) => void,
-}, typeof Button>) {
+}: Delegate<
+  {
+    title?: React.ComponentProps<typeof Button>["children"];
+    value?: string | number;
+    onSelect?: (value: string | number | undefined) => void;
+  },
+  typeof Button
+>) {
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event);
 
@@ -75,22 +82,26 @@ function Menu({
   onItemSelect,
   onVisibilityChange,
   ...props
-}: Delegate<{
-  items: (React.ReactElement<{
-    onSelect?: (value: string | undefined) => void,
-  }>)[],
-  header?: React.ReactNode,
-  footer?: React.ReactNode,
-  children: React.ReactElement<{
-    ref: React.RefObject<HTMLDivElement | null> | React.RefObject<HTMLDivElement>,
-    style?: React.CSSProperties,
-    cursor?: string,
-    active?: boolean,
-    onClick: React.MouseEventHandler,
-  }>,
-  onItemSelect?: (value: string | undefined) => void,
-  onVisibilityChange?: (visible: boolean) => void,
-}, typeof Popover, "isVisible" | "content">) {
+}: Delegate<
+  {
+    items: React.ReactElement<{
+      onSelect?: (value: string | undefined) => void;
+    }>[];
+    header?: React.ReactNode;
+    footer?: React.ReactNode;
+    children: React.ReactElement<{
+      ref: React.RefObject<HTMLDivElement | null> | React.RefObject<HTMLDivElement>;
+      style?: React.CSSProperties;
+      cursor?: string;
+      active?: boolean;
+      onClick: React.MouseEventHandler;
+    }>;
+    onItemSelect?: (value: string | undefined) => void;
+    onVisibilityChange?: (visible: boolean) => void;
+  },
+  typeof Popover,
+  "isVisible" | "content"
+>) {
   const [isPopoverVisible, setIsPopoverVisible] = useState(false);
 
   const menuElementRef = useRef<HTMLDivElement>(null);
@@ -104,7 +115,11 @@ function Menu({
   };
 
   const handleDocumentPointerDown = useCallback((event: PointerEvent) => {
-    if (menuElementRef.current && menuElementRef.current !== event.target && !menuElementRef.current?.contains(event.target as HTMLElement)) {
+    if (
+      menuElementRef.current &&
+      menuElementRef.current !== event.target &&
+      !menuElementRef.current?.contains(event.target as HTMLElement)
+    ) {
       setIsPopoverVisible(false);
     }
   }, []);
@@ -134,10 +149,17 @@ function Menu({
         </>
       )}
       <View padding="8px 0px">
-        {items.map((item, index) => isValidElement(item) && cloneElement(item, {
-          key: index,
-          onSelect: (...args) => { handleItemSelect(...args); item.props.onSelect?.(...args); }
-        }))}
+        {items.map(
+          (item, index) =>
+            isValidElement(item) &&
+            cloneElement(item, {
+              key: index,
+              onSelect: (...args) => {
+                handleItemSelect(...args);
+                item.props.onSelect?.(...args);
+              },
+            }),
+        )}
       </View>
       {footer && (
         <>
@@ -152,16 +174,17 @@ function Menu({
 
   return (
     <Popover isVisible={isPopoverVisible} content={popoverContent} {...props}>
-      {React.isValidElement(onlyChild) && React.cloneElement(onlyChild, {
-        style: { ...onlyChild.props.style, ...style },
-        cursor: "pointer",
-        // active: isPopoverVisible || onlyChild.props.active,
-        onClick: (event: React.MouseEvent) => {
-          setIsPopoverVisible(isPopoverVisible => !isPopoverVisible);
+      {React.isValidElement(onlyChild) &&
+        React.cloneElement(onlyChild, {
+          style: { ...onlyChild.props.style, ...style },
+          cursor: "pointer",
+          // active: isPopoverVisible || onlyChild.props.active,
+          onClick: (event: React.MouseEvent) => {
+            setIsPopoverVisible((isPopoverVisible) => !isPopoverVisible);
 
-          onlyChild.props.onClick?.(event);
-        }
-      })}
+            onlyChild.props.onClick?.(event);
+          },
+        })}
     </Popover>
   );
 }

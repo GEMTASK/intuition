@@ -17,5 +17,5 @@ declare const Input: ({ type, label, value: _value, lines, border, flush, border
     changeOnEnter?: boolean;
     onChange?: React.ComponentProps<"input">["onChange"];
     onValueChange?: (value: string) => void;
-}, typeof View<"div">, "onChange">) => import("react").JSX.Element;
+}, typeof View<"div">, "onChange">) => import('react').JSX.Element;
 export default Input;

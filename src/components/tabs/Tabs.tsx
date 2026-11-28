@@ -1,5 +1,5 @@
-import { Chip, Text, View } from "..";
 import type { Delegate } from "../../types/Delegate";
+import { Chip, Text, View } from "..";
 
 function Tab({
   index,
@@ -8,12 +8,15 @@ function Tab({
   children,
   onTabSelect,
   ...props
-}: Delegate<{
-  index: number,
-  badge?: React.ReactNode,
-  selected: boolean,
-  onTabSelect?: (index: number) => void,
-}, typeof Text<"div">>) {
+}: Delegate<
+  {
+    index: number;
+    badge?: React.ReactNode;
+    selected: boolean;
+    onTabSelect?: (index: number) => void;
+  },
+  typeof Text<"div">
+>) {
   const handleClick = () => {
     onTabSelect?.(index);
   };
@@ -31,11 +34,7 @@ function Tab({
       cursor="pointer"
       onClick={handleClick}
     >
-      <Text
-        light={!selected}
-        fontSize="18px"
-        {...props}
-      >
+      <Text light={!selected} fontSize="18px" {...props}>
         {children}
       </Text>
       {badge && (
@@ -52,23 +51,24 @@ function Tabs({
   children,
   onTabSelect,
   ...props
-}: Delegate<{
-  selectedTabIndex: number,
-  children: {
-    title: string,
-    badge?: React.ReactNode,
-  }[],
-  onTabSelect?: (index: number) => void,
-}, typeof View<"div">>) {
-
+}: Delegate<
+  {
+    selectedTabIndex: number;
+    children: {
+      title: string;
+      badge?: React.ReactNode;
+    }[];
+    onTabSelect?: (index: number) => void;
+  },
+  typeof View<"div">
+>) {
   return (
     <View horizontal spacing="16px" {...props}>
       {children.map(({ title, badge }, index) => (
         <Tab key={index} index={index} badge={badge} selected={index === selectedTabIndex} onTabSelect={onTabSelect}>
           {title}
         </Tab>
-      ))
-      }
+      ))}
     </View>
   );
 }
@@ -77,14 +77,15 @@ Tabs.Panel = function ({
   active = true,
   children,
   ...props
-}: Delegate<{
-  active?: boolean,
-}, typeof View<"div">>) {
+}: Delegate<
+  {
+    active?: boolean;
+  },
+  typeof View<"div">
+>) {
   return (
     <View style={{ flexShrink: 0, flexBasis: "100%", overflowY: "auto", scrollSnapAlign: "start" }} {...props}>
-      {active && (
-        children
-      )}
+      {active && children}
     </View>
   );
 };

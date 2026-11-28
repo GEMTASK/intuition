@@ -1,5 +1,6 @@
 import React from "react";
-import { type Delegate } from "../../types/Delegate";
+
+import { type Delegate } from "../../types";
 import { View, Text } from "..";
 
 function Header({
@@ -7,10 +8,13 @@ function Header({
   actions,
   children,
   ...props
-}: Delegate<{
-  title?: string,
-  actions?: React.ReactElement[],
-}, typeof View<"div">>) {
+}: Delegate<
+  {
+    title?: string;
+    actions?: React.ReactElement[];
+  },
+  typeof View<"div">
+>) {
   return (
     <View negativeBorder border="bottom" padding="8px 16px" spacing="16px" fillColor="panel" zIndex={3} {...props}>
       {title && (
@@ -22,9 +26,11 @@ function Header({
             </Text>
           </View>
           <View horizontal spacing="8px" style={{ marginTop: 8, marginBottom: -8 }}>
-            {actions?.map((action, index) => React.cloneElement(action, {
-              key: index,
-            }))}
+            {actions?.map((action, index) =>
+              React.cloneElement(action, {
+                key: index,
+              }),
+            )}
           </View>
         </View>
       )}
@@ -33,11 +39,7 @@ function Header({
   );
 }
 
-function Content({
-  children,
-  style,
-  ...props
-}: Delegate<object, typeof View<"div">>) {
+function Content({ children, style, ...props }: Delegate<object, typeof View<"div">>) {
   return (
     <View flex style={{ overflowY: "auto", minWidth: 0, minHeight: 0, ...style }} {...props}>
       {children}
@@ -45,11 +47,7 @@ function Content({
   );
 }
 
-function Page({
-  style,
-  children,
-  ...props
-}: Delegate<object, typeof View<"div">>) {
+function Page({ style, children, ...props }: Delegate<object, typeof View<"div">>) {
   return (
     <View style={{ minWidth: 0, minHeight: 0, ...style }} {...props}>
       {children}

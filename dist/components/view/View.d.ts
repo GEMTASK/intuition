@@ -1,8 +1,5 @@
 import { default as React } from 'react';
-import { Align } from '../../types/Align';
-import { Padding } from '../../types/Padding';
-import { Delegate } from '../../types/Delegate';
-import { Color } from '../../types/Color';
+import { Delegate, Align, Color, Padding } from '../../types';
 type ViewContext = {
     parentFillColor?: false | Color;
 };

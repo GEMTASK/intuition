@@ -1,6 +1,6 @@
 import { default as React } from 'react';
 import { Delegate } from '../../types/Delegate';
-import { View } from '..';
+import { default as View } from '../view';
 declare function Popover({ ref, content, isVisible, anchor, offsetTop, noPortal, children, style, ...props }: Delegate<{
     content: React.ReactNode;
     isVisible: boolean;

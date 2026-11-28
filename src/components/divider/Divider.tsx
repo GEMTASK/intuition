@@ -1,14 +1,17 @@
 import type { Delegate } from "../../types/Delegate";
 
-import { View } from "..";
+import View from "../view";
 
 function Divider({
   size,
   style,
   ...props
-}: Delegate<{
-  size?: React.ComponentProps<typeof View<"div">>["padding"],
-}, typeof View<"div">>) {
+}: Delegate<
+  {
+    size?: React.ComponentProps<typeof View<"div">>["padding"];
+  },
+  typeof View<"div">
+>) {
   if (size) {
     return (
       <>
@@ -19,9 +22,7 @@ function Divider({
     );
   }
 
-  return (
-    <View fillColor="divider" style={{ ...style, minWidth: 1, minHeight: 1, alignSelf: "stretch" }} {...props} />
-  );
+  return <View fillColor="divider" style={{ ...style, minWidth: 1, minHeight: 1, alignSelf: "stretch" }} {...props} />;
 }
 
 export default Divider;

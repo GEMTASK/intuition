@@ -5,5 +5,5 @@ declare function Label({ flex, label, labelProps, chevron, flipped, hidden, chil
     labelProps?: React.ComponentProps<typeof Text<"div">>;
     chevron?: boolean;
     flipped?: boolean;
-}, typeof View<"div">>): import("react").JSX.Element;
+}, typeof View<"div">>): import('react').JSX.Element;
 export default Label;

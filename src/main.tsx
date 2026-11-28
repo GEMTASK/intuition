@@ -1,25 +1,10 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import "./index.css";
+import App from "./App.tsx";
 
-export type { Delegate } from "./types/Delegate";
-export type { FieldValue } from "./types/FieldValue";
-
-export { View } from "./components";
-export { Text } from "./components";
-export { Icon } from "./components";
-export { Button } from "./components";
-export { Input } from "./components";
-export { Toggle } from "./components";
-export { Divider } from "./components";
-export { List } from "./components";
-export { Popover } from "./components";
-export { Menu } from "./components";
-export { Checkbox } from "./components";
-export { Select } from "./components";
-export { Form } from "./components";
-export { Label } from "./components";
-export { Avatar } from "./components";
-export { Chip } from "./components";
-export { Tabs } from "./components";
-export { Markdown } from "./components";
-export { Page } from "./components";
-export { Modal } from "./components";
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

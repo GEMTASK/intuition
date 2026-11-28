@@ -1,6 +1,5 @@
-import { Delegate } from '../../types/Delegate';
+import { Delegate, FieldValue } from '../../types';
 import { Menu } from '..';
-import { FieldValue } from '../../main';
 type OptionValueBase = {
     icon?: React.ComponentProps<typeof Menu.Item>["icon"];
     iconColor?: React.ComponentProps<typeof Menu.Item>["iconColor"];
@@ -22,5 +21,5 @@ declare function Select({ label, value, options, multiple, flipped, fallback, on
     flipped?: boolean;
     fallback?: OptionValueBase;
     onValueChange?: (value: FieldValue) => void;
-}, typeof Menu, "items" | "children">): import("react").JSX.Element;
+}, typeof Menu, "items" | "children">): import('react').JSX.Element;
 export default Select;

@@ -1,43 +1,39 @@
-import { resolve } from "path";
-import { defineConfig } from "vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import { defineConfig, esmExternalRequirePlugin } from "vite";
 import babel from "@rolldown/plugin-babel";
-import { esmExternalRequirePlugin } from "rolldown/plugins";
+import svgr from "vite-plugin-svgr";
 import dts from "vite-plugin-dts";
+import { resolve } from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
+  plugins: [
+    react(),
+    svgr(),
+    babel({ presets: [reactCompilerPreset()] }),
+    dts({
+      tsconfigPath: "./tsconfig.app.json",
+      exclude: ["src/main.tsx", "src/App.tsx"],
+    }),
+  ],
   build: {
     lib: {
-      entry: resolve(import.meta.dirname, "src/main.tsx"),
-      name: "Onyx UI",
-      fileName: "main"
+      entry: resolve(import.meta.dirname, "src/index.tsx"),
+      name: "intuition",
+      fileName: "index",
+      formats: ["es"],
     },
     rolldownOptions: {
-      // external: [
-      //   "react",
-      //   "react-dom",
-      //   "lucide-react"
-      // ],
       plugins: [
         esmExternalRequirePlugin({
-          external: ["react", "react-dom", "lucide-react"]
-        })
-      ]
-    }
+          external: ["react", "react-dom", "lucide-react"],
+        }),
+      ],
+    },
   },
   css: {
     modules: {
-      generateScopedName: "_onyx-ui_[local]_[hash:base64:5]"
-    }
+      generateScopedName: "intuition_[local]_[hash:base64:5]",
+    },
   },
-  plugins: [
-    react(),
-    babel({
-      presets: [reactCompilerPreset()]
-    }),
-    dts({
-      tsconfigPath: "./tsconfig.app.json"
-    })
-  ]
 });

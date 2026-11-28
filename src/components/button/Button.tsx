@@ -3,17 +3,17 @@ import { ChevronDownIcon } from "lucide-react";
 
 import type { Delegate } from "../../types/Delegate";
 import type { Color } from "../../types/Color";
-import { ViewContext } from "../view/View";
 
+import { ViewContext } from "../view/View";
 import { View, Text, Icon, Menu } from "..";
 
-import styles from "./Button.module.scss";
+import styles from "./Button.module.css";
 
 type ButtonStyle = {
-  solid?: boolean,
-  primary?: boolean,
-  hover?: boolean,
-  selected?: boolean,
+  solid?: boolean;
+  primary?: boolean;
+  hover?: boolean;
+  selected?: boolean;
 };
 
 const getFillColor = ({ parentFillColor, solid, primary, hover, selected }: ButtonStyle & ViewContext) => {
@@ -70,20 +70,23 @@ function Button({
   className,
   children,
   ...props
-}: Delegate<{
-  icon?: React.ComponentProps<typeof Icon>["icon"],
-  iconColor?: React.ComponentProps<typeof Icon>["color"],
-  iconFill?: boolean,
-  iconSize?: React.ComponentProps<typeof Icon>["size"],
-  rightIcon?: React.ComponentProps<typeof Icon>["icon"],
-  bleed?: boolean,
-  active?: boolean,
-  round?: boolean,
-  bold?: boolean,
-  titleColor?: React.ComponentProps<typeof Text>["textColor"],
-  fontWeight?: React.ComponentProps<typeof Text<"div">>["fontWeight"],
-  selected?: boolean,
-} & ButtonStyle, typeof View<"button">>) {
+}: Delegate<
+  {
+    icon?: React.ComponentProps<typeof Icon>["icon"];
+    iconColor?: React.ComponentProps<typeof Icon>["color"];
+    iconFill?: boolean;
+    iconSize?: React.ComponentProps<typeof Icon>["size"];
+    rightIcon?: React.ComponentProps<typeof Icon>["icon"];
+    bleed?: boolean;
+    active?: boolean;
+    round?: boolean;
+    bold?: boolean;
+    titleColor?: React.ComponentProps<typeof Text>["textColor"];
+    fontWeight?: React.ComponentProps<typeof Text<"div">>["fontWeight"];
+    selected?: boolean;
+  } & ButtonStyle,
+  typeof View<"button">
+>) {
   const buttonElementRef = useRef<HTMLButtonElement>(null);
 
   const buttonClassName = [
@@ -93,8 +96,10 @@ function Button({
     hover && styles.hover,
     selected && styles.selected,
     bleed && styles.bleed,
-    className
-  ].filter(className => className).join(" ");
+    className,
+  ]
+    .filter((className) => className)
+    .join(" ");
 
   const { parentFillColor } = useContext(ViewContext);
 
@@ -108,7 +113,7 @@ function Button({
       buttonElementRef.current.style.setProperty(
         "--hover-color",
         // `var(--${parentFillColor === "panel" ? "icon" : "gutter"}-color)`
-        "var(--icon-color)"
+        "var(--icon-color)",
       );
     }
   }, [fillColor, parentFillColor]);
@@ -135,12 +140,14 @@ function Button({
           strokeWidth={1.5}
           icon={icon}
           size={iconSize ?? 16}
-          color={iconColor ?? textColor as Color}
+          color={iconColor ?? (textColor as Color)}
           fill={iconFill ? "currentColor" : "none"}
           style={!children ? { marginLeft: -1, marginRight: -1 } : undefined}
         />
       )}
-      {typeof children !== "string" ? children : (
+      {typeof children !== "string" ? (
+        children
+      ) : (
         <Text bold={!fontWeight && bold} fontWeight={fontWeight} textColor={textColor} style={{ textAlign: "left" }}>
           {children}
         </Text>
@@ -166,10 +173,13 @@ Button.Menu = function ActionMenu({
   cornerRadius,
   children,
   ...props
-}: Delegate<{
-  solid?: React.ComponentProps<typeof Button>["solid"],
-  children: React.ComponentProps<typeof Button>["children"],
-}, typeof Menu>) {
+}: Delegate<
+  {
+    solid?: React.ComponentProps<typeof Button>["solid"];
+    children: React.ComponentProps<typeof Button>["children"];
+  },
+  typeof Menu
+>) {
   return (
     <Menu anchor="bottom left" {...props}>
       <Button solid={solid} rightIcon={ChevronDownIcon} cornerRadius={cornerRadius}>
@@ -179,33 +189,40 @@ Button.Menu = function ActionMenu({
   );
 };
 
-type ChildProps = React.ReactElement<{
-  solid?: boolean,
-  style: React.CSSProperties,
-}> | ChildProps[];
+type ChildProps =
+  | React.ReactElement<{
+      solid?: boolean;
+      style: React.CSSProperties;
+    }>
+  | ChildProps[];
 
 Button.Group = function ButtonGroup({
   children,
   ...props
-}: Delegate<{
-  children: ChildProps,
-}, typeof View<"div">>) {
+}: Delegate<
+  {
+    children: ChildProps;
+  },
+  typeof View<"div">
+>) {
   const childrenArray = React.Children.toArray(children) as ChildProps[];
 
   return (
     <View horizontal {...props}>
-      {childrenArray.map((child, index) => (
-        React.isValidElement(child) && React.cloneElement(child, {
-          style: {
-            ...child.props.style,
-            marginLeft: child.props.solid ? 1 : -1,
-            borderTopLeftRadius: index > 0 ? 0 : undefined,
-            borderBottomLeftRadius: index > 0 ? 0 : undefined,
-            borderTopRightRadius: index < childrenArray.length - 1 ? 0 : undefined,
-            borderBottomRightRadius: index < childrenArray.length - 1 ? 0 : undefined
-          }
-        })
-      ))}
+      {childrenArray.map(
+        (child, index) =>
+          React.isValidElement(child) &&
+          React.cloneElement(child, {
+            style: {
+              ...child.props.style,
+              marginLeft: child.props.solid ? 1 : -1,
+              borderTopLeftRadius: index > 0 ? 0 : undefined,
+              borderBottomLeftRadius: index > 0 ? 0 : undefined,
+              borderTopRightRadius: index < childrenArray.length - 1 ? 0 : undefined,
+              borderBottomRightRadius: index < childrenArray.length - 1 ? 0 : undefined,
+            },
+          }),
+      )}
     </View>
   );
 };

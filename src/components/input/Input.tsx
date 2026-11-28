@@ -3,7 +3,7 @@ import { useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { type Delegate } from "../../types/Delegate";
 import { Icon, Label, View } from "..";
 
-import styles from "./Input.module.scss";
+import styles from "./Input.module.css";
 
 const Input = ({
   type,
@@ -26,24 +26,28 @@ const Input = ({
   onChange,
   onValueChange,
   ...props
-}: Delegate<{
-  type?: React.ComponentProps<"input">["type"],
-  label?: React.ComponentProps<typeof Label>["label"],
-  value?: string,
-  lines?: number,
-  flush?: boolean,
-  borderOnFocus?: boolean,
-  multiline?: boolean,
-  icon?: React.ComponentProps<typeof Icon>["icon"],
-  inputRef?: React.ComponentProps<"input">["ref"],
-  placeholder?: React.ComponentProps<"input">["placeholder"],
-  autoFocus?: React.ComponentProps<"input">["autoFocus"],
-  name?: React.ComponentProps<"input">["name"],
-  innerStyle?: React.ComponentProps<"textarea">["style"],
-  changeOnEnter?: boolean,
-  onChange?: React.ComponentProps<"input">["onChange"],
-  onValueChange?: (value: string) => void,
-}, typeof View<"div">, "onChange">) => {
+}: Delegate<
+  {
+    type?: React.ComponentProps<"input">["type"];
+    label?: React.ComponentProps<typeof Label>["label"];
+    value?: string;
+    lines?: number;
+    flush?: boolean;
+    borderOnFocus?: boolean;
+    multiline?: boolean;
+    icon?: React.ComponentProps<typeof Icon>["icon"];
+    inputRef?: React.ComponentProps<"input">["ref"];
+    placeholder?: React.ComponentProps<"input">["placeholder"];
+    autoFocus?: React.ComponentProps<"input">["autoFocus"];
+    name?: React.ComponentProps<"input">["name"];
+    innerStyle?: React.ComponentProps<"textarea">["style"];
+    changeOnEnter?: boolean;
+    onChange?: React.ComponentProps<"input">["onChange"];
+    onValueChange?: (value: string) => void;
+  },
+  typeof View<"div">,
+  "onChange"
+>) => {
   const [value, setValue] = useState(_value);
   const [previousValue, setPreviousValue] = useState(_value);
 
@@ -103,42 +107,43 @@ const Input = ({
     styles.Input,
     flush === true && styles.flush,
     border && styles[border === true ? "top_right_bottom_left" : border.replace(/ /, "_")],
-    borderOnFocus && styles.borderOnFocus
-  ].filter(className => className !== false).join(" ");
+    borderOnFocus && styles.borderOnFocus,
+  ]
+    .filter((className) => className !== false)
+    .join(" ");
 
-  const inputElement = multiline === true ? (
-    <textarea
-      ref={textAreaElementRef}
-      name={name}
-      value={value}
-      autoFocus={autoFocus}
-      placeholder={placeholder}
-      style={{ background: "transparent", ...innerStyle }}
-      onKeyDown={handleTextAreaKeyDown}
-      onChange={handleChange}
-      onBlur={handleBlur}
-    />
-  ) : (
-    <input
-      ref={textAreaElementRef}
-      type={type}
-      name={name}
-      value={value}
-      autoFocus={autoFocus}
-      placeholder={placeholder}
-      style={{ background: "transparent", ...innerStyle }}
-      onKeyDown={handleInputKeyDown}
-      onChange={handleChange}
-      onBlur={handleBlur}
-    />
-  );
+  const inputElement =
+    multiline === true ? (
+      <textarea
+        ref={textAreaElementRef}
+        name={name}
+        value={value}
+        autoFocus={autoFocus}
+        placeholder={placeholder}
+        style={{ background: "transparent", ...innerStyle }}
+        onKeyDown={handleTextAreaKeyDown}
+        onChange={handleChange}
+        onBlur={handleBlur}
+      />
+    ) : (
+      <input
+        ref={textAreaElementRef}
+        type={type}
+        name={name}
+        value={value}
+        autoFocus={autoFocus}
+        placeholder={placeholder}
+        style={{ background: "transparent", ...innerStyle }}
+        onKeyDown={handleInputKeyDown}
+        onChange={handleChange}
+        onBlur={handleBlur}
+      />
+    );
 
   return (
     <Label flex label={label} hidden={hidden} chevron={type === "date"}>
       <View horizontal border={border} align="middle left" spacing="4px" className={inputClassName} {...props}>
-        {icon && (
-          <Icon icon={icon} size={16} />
-        )}
+        {icon && <Icon icon={icon} size={16} />}
         {inputElement}
       </View>
     </Label>

@@ -1,0 +1,43 @@
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: 1s spin linear infinite;
+}
+
+.Input {
+  &.flush {
+    padding-left: 0;
+    margin: -8px 0 -8px 0;
+
+    &:focus-within {
+      border-bottom: 1px solid var(--primary-color);
+      margin-bottom: -9px;
+    }
+  }
+
+  &:focus-within {
+    border-color: var(--primary-color);
+  }
+}
+
+textarea {
+  padding: 0;
+  margin: 0;
+  font-family: var(--default-font);
+  font-size: 14px;
+  height: 20px;
+  line-height: 20px;
+  border: none;
+  outline: none;
+  width: 100%;
+  resize: none;
+  color: var(--text-color);
+}

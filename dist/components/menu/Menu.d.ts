@@ -1,6 +1,7 @@
 import { default as React } from 'react';
 import { Delegate } from '../../types/Delegate';
-import { Button, Popover } from '..';
+import { default as Button } from '../button';
+import { default as Popover } from '../popover';
 declare function MenuGroup({ label }: {
     label: string;
 }): React.JSX.Element;
@@ -11,9 +12,9 @@ declare function MenuItem({ title, value, style, children, onClick, onSelect, ..
     onSelect?: (value: string | number | undefined) => void;
 }, typeof Button>): React.JSX.Element;
 declare function Menu({ items, header, footer, style, children, onItemSelect, onVisibilityChange, ...props }: Delegate<{
-    items: (React.ReactElement<{
+    items: React.ReactElement<{
         onSelect?: (value: string | undefined) => void;
-    }>)[];
+    }>[];
     header?: React.ReactNode;
     footer?: React.ReactNode;
     children: React.ReactElement<{

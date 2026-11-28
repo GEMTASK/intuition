@@ -1,5 +1,5 @@
 import { default as React } from 'react';
-import { Delegate } from '../../types/Delegate';
+import { Delegate } from '../../types';
 import { View } from '..';
 declare function Page({ style, children, ...props }: Delegate<object, typeof View<"div">>): React.JSX.Element;
 declare namespace Page {

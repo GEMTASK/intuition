@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import type { Delegate } from "../../types/Delegate";
-import type { Color } from "../../types/Color";
+import type { Delegate, Color } from "../../types";
 import { View, Text, Icon } from "..";
 
 import styles from "./Chip.module.scss";
@@ -24,13 +23,16 @@ function Chip<TDelegate extends React.ElementType = "div">({
   onPointerDown,
   onClick,
   ...props
-}: Delegate<{
-  icon?: React.ComponentProps<typeof Icon>["icon"],
-  iconSize?: React.ComponentProps<typeof Icon>["size"],
-  iconColor?: React.ComponentProps<typeof Icon>["color"],
-  iconLight?: React.ComponentProps<typeof Icon>["light"],
-  outlineColor?: Color,
-}, typeof Text<TDelegate>>) {
+}: Delegate<
+  {
+    icon?: React.ComponentProps<typeof Icon>["icon"];
+    iconSize?: React.ComponentProps<typeof Icon>["size"];
+    iconColor?: React.ComponentProps<typeof Icon>["color"];
+    iconLight?: React.ComponentProps<typeof Icon>["light"];
+    outlineColor?: Color;
+  },
+  typeof Text<TDelegate>
+>) {
   const textElementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,16 +56,22 @@ function Chip<TDelegate extends React.ElementType = "div">({
       onClick={onClick}
     >
       {icon && (
-        <Icon bleed icon={icon} size={iconSize ?? 14} color={iconColor} style={{ opacity: iconLight ? 0.6 : undefined }} />
+        <Icon
+          bleed
+          icon={icon}
+          size={iconSize ?? 14}
+          color={iconColor}
+          style={{ opacity: iconLight ? 0.6 : undefined }}
+        />
       )}
       <Text
         ref={textElementRef}
         fontSize={fontSize}
         fillColor={fillColor}
         cornerRadius="2px"
-        padding={fillColor ? fontSize === "12px" ? "2px 4px" : "4px" : undefined}
+        padding={fillColor ? (fontSize === "12px" ? "2px 4px" : "4px") : undefined}
         className={styles.text}
-        style={{ margin: fillColor ? fontSize === "12px" ? "-2px 0" : "-4px 0" : undefined, ...style }}
+        style={{ margin: fillColor ? (fontSize === "12px" ? "-2px 0" : "-4px 0") : undefined, ...style }}
         {...props}
       >
         {children}

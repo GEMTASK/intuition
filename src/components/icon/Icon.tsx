@@ -1,12 +1,11 @@
 import { type LucideIcon } from "lucide-react";
 
-import type { Color } from "../../types/Color";
+import type { Color } from "../../types";
 
-import styles from "./Icon.module.scss";
+import iconStyles from "./Icon.module.css";
 import textColorStyles from "../../styles/textColor.module.scss";
 
 function Icon({
-  ref,
   light,
   icon: Component,
   color = "text",
@@ -15,23 +14,23 @@ function Icon({
   className,
   ...props
 }: {
-  light?: boolean,
-  icon: LucideIcon,
-  color?: Color,
-  size?: React.ComponentProps<LucideIcon>["size"],
-  bleed?: boolean,
+  light?: boolean;
+  icon: LucideIcon;
+  color?: Color;
+  size?: React.ComponentProps<LucideIcon>["size"];
+  bleed?: boolean;
 } & React.ComponentProps<LucideIcon>) {
   const iconClassName = [
-    styles.Icon,
+    iconStyles.Icon,
     color && textColorStyles[color],
-    light && styles.light,
-    bleed && styles.bleed,
-    className
-  ].filter(className => className).join(" ");
+    light && iconStyles.light,
+    bleed && iconStyles.bleed,
+    className,
+  ]
+    .filter((className) => className)
+    .join(" ");
 
-  return (
-    <Component size={size} className={iconClassName} {...props} />
-  );
+  return <Component size={size} className={iconClassName} {...props} />;
 }
 
 export default Icon;

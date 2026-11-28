@@ -1,9 +1,9 @@
+import { useEffect, useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 
 import { View, Text } from "..";
 
-import styles from "./Markdown.module.scss";
-import { useEffect, useState } from "react";
+import styles from "./Markdown.module.css";
 
 const components: Components = {
   h1({ node, className, children, ...props }) {
@@ -28,25 +28,13 @@ const components: Components = {
     );
   },
   p({ node, className, children, ...props }) {
-    return (
-      <Text as="p">
-        {children}
-      </Text>
-    );
+    return <Text as="p">{children}</Text>;
   },
   ul({ node, className, children, ...props }) {
-    return (
-      <View as="ul">
-        {children}
-      </View>
-    );
+    return <View as="ul">{children}</View>;
   },
   li({ node, className, children, ...props }) {
-    return (
-      <Text as="li">
-        {children}
-      </Text>
-    );
+    return <Text as="li">{children}</Text>;
   },
   code({ node, className, children, ...props }) {
     return (
@@ -54,7 +42,7 @@ const components: Components = {
         {children}
       </Text>
     );
-  }
+  },
 };
 
 function Markdown() {
@@ -71,9 +59,7 @@ function Markdown() {
 
   return (
     <View flex padding="16px" className={styles.Markdown}>
-      <ReactMarkdown components={components}>
-        {markdown}
-      </ReactMarkdown>
+      <ReactMarkdown components={components}>{markdown}</ReactMarkdown>
     </View>
   );
 }

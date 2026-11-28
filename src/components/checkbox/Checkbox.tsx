@@ -1,7 +1,7 @@
 import { CheckIcon } from "lucide-react";
 
+import type { Delegate } from "../../types";
 import { Icon, Label, Text, View } from "..";
-import type { Delegate } from "../../main";
 
 import styles from "./Checkbox.module.scss";
 
@@ -15,14 +15,18 @@ function Checkbox({
   onValueChange,
   onClick,
   ...props
-}: Delegate<{
-  label?: string,
-  value?: boolean,
-  icon?: React.ComponentProps<typeof Icon>["icon"],
-  fillColor?: React.ComponentProps<typeof View>["fillColor"],
-  onValueChange?: (value: boolean) => void,
-  onClick?: React.ComponentProps<typeof View<"div" & "label">>["onClick"],
-}, typeof View<"input">, "onClick">) {
+}: Delegate<
+  {
+    label?: string;
+    value?: boolean;
+    icon?: React.ComponentProps<typeof Icon>["icon"];
+    fillColor?: React.ComponentProps<typeof View>["fillColor"];
+    onValueChange?: (value: boolean) => void;
+    onClick?: React.ComponentProps<typeof View<"div" & "label">>["onClick"];
+  },
+  typeof View<"input">,
+  "onClick"
+>) {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onValueChange?.(event.currentTarget.checked);
   };
@@ -48,15 +52,9 @@ function Checkbox({
           onChange={handleChange}
           {...props}
         />
-        {value && (
-          <Icon icon={icon ?? CheckIcon} size={20} color="white" />
-        )}
+        {value && <Icon icon={icon ?? CheckIcon} size={20} color="white" />}
       </View>
-      {label && (
-        <Text>
-          {label}
-        </Text>
-      )}
+      {label && <Text>{label}</Text>}
     </View>
   );
 
@@ -64,11 +62,7 @@ function Checkbox({
     return checkboxElement;
   }
 
-  return (
-    <View as="label">
-      {checkboxElement}
-    </View>
-  );
+  return <View as="label">{checkboxElement}</View>;
 }
 
 export default Checkbox;

@@ -18,3 +18,4 @@ export { default as Tabs } from './tabs';
 export { default as Markdown } from './markdown';
 export { default as Page } from './page';
 export { default as Modal } from './modal';
+export { default as Desktop } from './desktop';

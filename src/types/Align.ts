@@ -5,6 +5,4 @@ type AlignHorizontal = "left" | "center" | "right" | "justify";
 
 type Align = AlignStretch | `${AlignVertical} ${AlignHorizontal}`;
 
-export type {
-  Align
-};
+export type { Align };

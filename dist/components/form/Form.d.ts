@@ -1,8 +1,7 @@
 import { default as React } from 'react';
-import { Delegate } from '../../types/Delegate';
-import { FieldValue } from '../../types/FieldValue';
+import { Delegate, FieldValue } from '../../types';
 import { View } from '..';
-declare function FormField({ name, children }: {
+declare function FormField({ name, children, }: {
     name: string;
     children: React.ReactElement<{
         value: FieldValue;
