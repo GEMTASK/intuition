@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
+// import { ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
 import { type Delegate } from "../../../../types";
 import { Icon, Label, Text, View } from "../../..";
 import { ChevronRightIcon, LoaderCircleIcon } from "lucide-react";
@@ -14,61 +14,61 @@ import { KopiString } from "./kopi/kopi-types";
 
 import styles from "./Terminal.module.scss";
 
-const client = new S3Client({
-  region: "us-east-1",
-  credentials: {
-    accessKeyId: "AKIATDBOG2D7WLWY5KE7",
-    secretAccessKey: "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",
-  },
-});
+// const client = new S3Client({
+//   region: "us-east-1",
+//   credentials: {
+//     accessKeyId: "AKIATDBOG2D7WLWY5KE7",
+//     secretAccessKey: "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",
+//   },
+// });
 
 //
 
-class LsCommand extends KopiValue {
-  path: string;
+// class LsCommand extends KopiValue {
+//   path: string;
 
-  constructor(path: string = "") {
-    super();
+//   constructor(path: string = "") {
+//     super();
 
-    this.path = path;
-  }
+//     this.path = path;
+//   }
 
-  override async inspect() {
-    const command = new ListObjectsV2Command({
-      Bucket: "mike-austin",
-      Delimiter: "/",
-      Prefix: this.path,
-    });
+//   override async inspect() {
+//     const command = new ListObjectsV2Command({
+//       Bucket: "mike-austin",
+//       Delimiter: "/",
+//       Prefix: this.path,
+//     });
 
-    const data = await client.send(command);
+//     const data = await client.send(command);
 
-    const items = data && [
-      ...data.CommonPrefixes!.map(({ Prefix }) => ({
-        name: Prefix!.split("/").at(-2)!.padEnd(15),
-      })),
-      ...data
-        .Contents!.filter((file) => file.Key !== this.path)!
-        .map(({ Key, Size }) => ({
-          name: Key?.split("/").at(-1)!.replaceAll("-", "‑").padEnd(15),
-        })),
-    ];
+//     const items = data && [
+//       ...data.CommonPrefixes!.map(({ Prefix }) => ({
+//         name: Prefix!.split("/").at(-2)!.padEnd(15),
+//       })),
+//       ...data
+//         .Contents!.filter((file) => file.Key !== this.path)!
+//         .map(({ Key, Size }) => ({
+//           name: Key?.split("/").at(-1)!.replaceAll("-", "‑").padEnd(15),
+//         })),
+//     ];
 
-    return items?.map((item) => item.name).join("");
-  }
+//     return items?.map((item) => item.name).join("");
+//   }
 
-  apply(thisArg: undefined, [arg]: [KopiValue]) {
-    assert(arg instanceof KopiString);
+//   apply(thisArg: undefined, [arg]: [KopiValue]) {
+//     assert(arg instanceof KopiString);
 
-    return new LsCommand(String(arg.value));
-  }
-}
+//     return new LsCommand(String(arg.value));
+//   }
+// }
 
-class PwdCommand extends KopiValue {
-  override async inspect() {
-    console.log(client);
-    return "mike-austin.s3.amazonaws";
-  }
-}
+// class PwdCommand extends KopiValue {
+//   override async inspect() {
+//     console.log(client);
+//     return "mike-austin.s3.amazonaws";
+//   }
+// }
 
 //
 
@@ -161,8 +161,8 @@ let environment = {
       return <Clock style={{ width: 300, height: 300 }} />;
     },
   },
-  ls: new LsCommand(),
-  pwd: new PwdCommand(),
+  // ls: new LsCommand(),
+  // pwd: new PwdCommand(),
 };
 
 const updateBindings = (bindings: Environment) => {
