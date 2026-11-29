@@ -1,5 +1,6 @@
 import { default as React } from 'react';
 import { default as Icon } from '../icon';
+import { default as Menu } from '../menu';
 type Client = {
     icon?: React.ComponentProps<typeof Icon>["icon"];
     title: string;
@@ -16,8 +17,9 @@ type Client = {
     }>;
     minimized?: boolean;
 };
-declare function Desktop({ clients, startupClients }: {
+declare function Desktop({ clients, menuBar, startupClients }: {
     clients: Record<string, Client>;
+    menuBar?: React.ReactElement<typeof Menu>[];
     startupClients?: Client[];
 }): React.JSX.Element;
 export default Desktop;

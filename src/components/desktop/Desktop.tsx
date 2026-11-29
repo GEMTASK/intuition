@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ChevronRightIcon, ExternalLinkIcon, Minimize2Icon } from "lucide-react";
+import { Minimize2Icon } from "lucide-react";
 
 import View from "../view";
 import Icon from "../icon";
@@ -18,49 +18,8 @@ type Client = {
   minimized?: boolean;
 };
 
-const desktopMenuItems = [<Menu.Item title="About Desktop" value="about" fontWeight="500" />];
-
-const utilitiesMenuItems = [
-  <Menu.Item title="Clock" value="clock" fontWeight="500" />,
-  <Menu.Item title="Calendar" value="calendar" fontWeight="500" />,
-  <Menu.Item title="Calculator" value="calculator" fontWeight="600" />,
-  <Menu.Item title="Terminal" value="terminal" fontWeight="500" />,
-  <Menu.Item title="Browser" value="browser" fontWeight="500" />,
-  <Menu.Item title="Markdown" value="markdown" fontWeight="500" />,
-  <Menu.Item title="Eyes" value="eyes" fontWeight="500" />,
-  <Menu.Divider />,
-  <Menu.Item title="Styleguide" value="styleguide" fontWeight="500" />,
-];
-
-const buildProgramsMenuItems = (handleMenuSelect: (value?: string) => void) => [
-  <Menu.Group label="Applications" />,
-  <Menu.Item title="Bestest Movies Ever" value="bestest-movies-ever" fontWeight="500" />,
-  <Menu.Item title="Stereo System" value="virtual-stereo" fontWeight="500" />,
-  <Menu.Item title="FT86 Part Picker" value="ft86-part-picker" fontWeight="500" />,
-  <Menu.Item title="Vector Draw" value="vector-draw" fontWeight="500" />,
-  <Menu.Item title="Virtual Machine" value="virtual-machine" fontWeight="500" />,
-  <Menu.Item title="GEMTASK Mock" value="gemtask" fontWeight="500" />,
-  <Menu.Divider />,
-  <Menu.Group label="Games & Visuals" />,
-  <Menu.Item title="Strategic Asteroids" value="strategic-asteroids" fontWeight="500" />,
-  <Menu.Item title="React Asteroids" value="react-asteroids" fontWeight="500" />,
-  <Menu.Item title="Snakey Snake" value="p5-snake" fontWeight="500" />,
-  <Menu.Item title="Bouncy Bounce" value="p5-bounce" fontWeight="500" />,
-  <Menu.Item title="Line Segments" value="p5-segments" fontWeight="500" />,
-  <Menu.Item title="Imploding Sphere" value="imploding-sphere" fontWeight="500" />,
-  <Menu.Divider />,
-  <Menu
-    noPortal
-    anchor="top right"
-    onItemSelect={handleMenuSelect}
-    items={[
-      <Menu.Item title="Let's Code!" value="p5-lets-code" fontWeight="500" />,
-      <Menu.Item title="Asteroids" value="p5-asteroids" fontWeight="500" />,
-      <Menu.Item title="Fountain" value="p5-fountain" fontWeight="500" />,
-    ]}
-  >
-    <Menu.Item title="p5 Tutorials" rightIcon={ChevronRightIcon} fontWeight="500" />
-  </Menu>,
+const desktopMenuItems = [
+  <Menu.Item title="About Desktop" value="about" fontWeight="500" />
 ];
 
 function startClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
@@ -82,14 +41,18 @@ function startClient(clients: Record<string, Client>, clientName: string, args?:
 // Desktop
 //
 
-function Desktop({ clients, startupClients }: { clients: Record<string, Client>; startupClients?: Client[] }) {
+function Desktop({
+  clients, menuBar, startupClients
+}: {
+  clients: Record<string, Client>; menuBar?: React.ReactElement<typeof Menu>[]; startupClients?: Client[]
+}) {
   const [windows, setWindows] = useState(
     location.pathname !== "/" || !startupClients
       ? []
       : startupClients.map((client) => ({
-          id: crypto.randomUUID(),
-          ...client,
-        })),
+        id: crypto.randomUUID(),
+        ...client,
+      })),
   );
   const [orderedWindowIds, setOrderedWindowIds] = useState<string[]>(windows.map((window) => window.id));
 
@@ -131,9 +94,9 @@ function Desktop({ clients, startupClients }: { clients: Record<string, Client>;
         window.id !== id
           ? window
           : {
-              ...window,
-              position: { x, y },
-            },
+            ...window,
+            position: { x, y },
+          },
       ),
     );
   };
@@ -161,9 +124,9 @@ function Desktop({ clients, startupClients }: { clients: Record<string, Client>;
         window.id !== id
           ? window
           : {
-              ...window,
-              minimized: true,
-            },
+            ...window,
+            minimized: true,
+          },
       ),
     );
   };
@@ -174,9 +137,9 @@ function Desktop({ clients, startupClients }: { clients: Record<string, Client>;
         window.id !== id
           ? window
           : {
-              ...window,
-              minimized: false,
-            },
+            ...window,
+            minimized: false,
+          },
       ),
     );
     setOrderedWindowIds((orderedWindowIds) => [...orderedWindowIds.filter((windowId) => windowId !== id), id]);
@@ -188,12 +151,12 @@ function Desktop({ clients, startupClients }: { clients: Record<string, Client>;
         window.id !== id || window.position
           ? window
           : {
-              ...window,
-              position: {
-                x: (document.body.offsetWidth - element.offsetWidth - 240) / 2,
-                y: (document.body.offsetHeight - element.offsetHeight - 32) / 2,
-              },
+            ...window,
+            position: {
+              x: (document.body.offsetWidth - element.offsetWidth - 240) / 2,
+              y: (document.body.offsetHeight - element.offsetHeight - 32) / 2,
             },
+          },
       ),
     );
   };
@@ -249,43 +212,9 @@ function Desktop({ clients, startupClients }: { clients: Record<string, Client>;
         <Menu onItemSelect={handleMenuSelect} items={desktopMenuItems}>
           <Menu.Item title="Desktop" padding="8px" fontWeight="700" />
         </Menu>
-        <Menu onItemSelect={handleMenuSelect} items={utilitiesMenuItems}>
-          <Menu.Item title="Utilities" padding="8px" fontWeight="500" />
-        </Menu>
-        <Menu onItemSelect={handleMenuSelect} items={buildProgramsMenuItems(handleMenuSelect)}>
-          <Menu.Item title="Programs" padding="8px" fontWeight="500" />
-        </Menu>
-        <Menu
-          onItemSelect={handleLinksMenuSelect}
-          items={[
-            <Menu.Item
-              icon={ExternalLinkIcon}
-              title="My GitHub Repos"
-              value="https://github.com/mikeaustin"
-              fontWeight="500"
-            />,
-            <Menu.Item
-              icon={ExternalLinkIcon}
-              title="Older React Desktop"
-              value="https://mike-austin.com/react-desktop"
-              fontWeight="500"
-            />,
-            <Menu.Item
-              icon={ExternalLinkIcon}
-              title="Learning React"
-              value="https://codepen.io/collection/dbOKez"
-              fontWeight="500"
-            />,
-            <Menu.Item
-              icon={ExternalLinkIcon}
-              title="My Old Resume (2017)"
-              value="https://mike-austin.com"
-              fontWeight="500"
-            />,
-          ]}
-        >
-          <Menu.Item title="Links" padding="8px" />
-        </Menu>
+        {menuBar?.map((menu, index) => React.cloneElement(menu, {
+          key: index,
+        }))}
       </View>
       <View flex fillColor="panel" style={{ background: `url('${wallpaperImage}') center center / cover` }}>
         <View
