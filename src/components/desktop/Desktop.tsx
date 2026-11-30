@@ -218,7 +218,7 @@ function Desktop({
         </Menu>
         <Menu onItemSelect={handleMenuSelect} items={utilitiesMenuItems}>
           <Menu.Item title="Utilities" padding="8px" fontWeight="500" />
-        </Menu>,
+        </Menu>
         {menuBar?.map((menu, index) => React.cloneElement(menu, {
           key: index,
         }))}
