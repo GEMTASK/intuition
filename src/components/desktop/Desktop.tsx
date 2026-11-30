@@ -37,6 +37,18 @@ function startClient(clients: Record<string, Client>, clientName: string, args?:
   throw new Error("Client does not exist");
 }
 
+const utilitiesMenuItems = [
+  <Menu.Item title="Clock" value="clock" fontWeight="500" />,
+  <Menu.Item title="Calendar" value="calendar" fontWeight="500" />,
+  <Menu.Item title="Calculator" value="calculator" fontWeight="600" />,
+  <Menu.Item title="Terminal" value="terminal" fontWeight="500" />,
+  <Menu.Item title="Browser" value="browser" fontWeight="500" />,
+  <Menu.Item title="Markdown" value="markdown" fontWeight="500" />,
+  <Menu.Item title="Eyes" value="eyes" fontWeight="500" />,
+  <Menu.Divider />,
+  <Menu.Item title="Styleguide" value="styleguide" fontWeight="500" />,
+];
+
 //
 // Desktop
 //
@@ -76,14 +88,6 @@ function Desktop({
     if (client) {
       addWindow(client);
     }
-  };
-
-  const handleLinksMenuSelect = (value?: string) => {
-    if (typeof value !== "string") {
-      return;
-    }
-
-    window.open(value);
   };
 
   //
@@ -212,6 +216,9 @@ function Desktop({
         <Menu onItemSelect={handleMenuSelect} items={desktopMenuItems}>
           <Menu.Item title="Desktop" padding="8px" fontWeight="700" />
         </Menu>
+        <Menu onItemSelect={handleMenuSelect} items={utilitiesMenuItems}>
+          <Menu.Item title="Utilities" padding="8px" fontWeight="500" />
+        </Menu>,
         {menuBar?.map((menu, index) => React.cloneElement(menu, {
           key: index,
         }))}
