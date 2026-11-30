@@ -16,6 +16,7 @@ function Popover({
   noPortal,
   children,
   style,
+  onSelect,
   ...props
 }: Delegate<
   {
@@ -25,11 +26,11 @@ function Popover({
     offsetTop?: number;
     noPortal?: boolean;
     children:
-      | React.ReactElement<{
-          ref: React.RefObject<HTMLDivElement | null>;
-          opacityOnPress?: boolean;
-        }>
-      | boolean;
+    | React.ReactElement<{
+      ref: React.RefObject<HTMLDivElement | null>;
+      opacityOnPress?: boolean;
+    }>
+    | boolean;
   },
   typeof View<"div">
 >) {
@@ -82,12 +83,12 @@ function Popover({
       fillColor="content"
       cornerRadius="4px"
       style={{ pointerEvents: "auto", ...style }}
-      {...props}
+      onSelect={onSelect}
     >
       {content}
     </View>
   );
-
+  console.log("Popover", props);
   return (
     <>
       {React.isValidElement(onlyChild) &&
@@ -105,6 +106,7 @@ function Popover({
           //   childElementRef.current = node;
           // },
           opacityOnPress: true,
+          ...props,
         })}
       {noPortal && isVisible && overlayElement && popoverContent}
       {!noPortal && isVisible && overlayElement && createPortal(popoverContent, overlayElement)}

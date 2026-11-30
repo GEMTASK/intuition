@@ -13,10 +13,10 @@ type OptionValueBase = {
 type OptionValue =
   | OptionValueBase
   | {
-      options: readonly OptionValueBase[];
-      label?: React.ComponentProps<typeof Menu.Item>["title"];
-      divider?: boolean;
-    };
+    options: readonly OptionValueBase[];
+    label?: React.ComponentProps<typeof Menu.Item>["title"];
+    divider?: boolean;
+  };
 
 function SelectOption({
   label,
@@ -132,43 +132,41 @@ function Select({
     .filter((option) => (Array.isArray(value) ? value.includes(option.value) : option.value === value));
 
   return (
-    <View>
-      <Menu items={menuItems} offsetTop={8} anchor={flipped ? "bottom right" : undefined} {...props}>
-        <Label chevron label={label} flipped={flipped}>
-          {selectedOptions.length > 0 ? (
-            <View horizontal spacing="12px">
-              {selectedOptions.map((selectedOption) => (
-                <View horizontal key={String(selectedOption.value)} spacing="4px" align="middle left">
-                  {selectedOption.icon && (
-                    <Icon
-                      icon={selectedOption.icon}
-                      color={selectedOption.iconColor}
-                      fill={selectedOption.iconFill ? "currentColor" : "none"}
-                      size={14}
-                      style={{ margin: "-2px 0" }}
-                    />
-                  )}
-                  <Text noWrap>{selectedOption.label}</Text>
-                </View>
-              ))}
-            </View>
-          ) : (
-            <View horizontal spacing="4px" align="middle left">
-              {fallback?.icon && (
-                <Icon
-                  icon={fallback.icon}
-                  color={fallback.iconColor}
-                  fill={fallback.iconFill ? "currentColor" : "none"}
-                  size={14}
-                  style={{ margin: "-2px 0" }}
-                />
-              )}
-              <Text noWrap>{fallback?.label}</Text>
-            </View>
-          )}
-        </Label>
-      </Menu>
-    </View>
+    <Menu items={menuItems} offsetTop={8} anchor={flipped ? "bottom right" : undefined} {...props}>
+      <Label chevron label={label} flipped={flipped}>
+        {selectedOptions.length > 0 ? (
+          <View horizontal spacing="12px">
+            {selectedOptions.map((selectedOption) => (
+              <View horizontal key={String(selectedOption.value)} spacing="4px" align="middle left">
+                {selectedOption.icon && (
+                  <Icon
+                    icon={selectedOption.icon}
+                    color={selectedOption.iconColor}
+                    fill={selectedOption.iconFill ? "currentColor" : "none"}
+                    size={14}
+                    style={{ margin: "-2px 0" }}
+                  />
+                )}
+                <Text noWrap>{selectedOption.label}</Text>
+              </View>
+            ))}
+          </View>
+        ) : (
+          <View horizontal spacing="4px" align="middle left">
+            {fallback?.icon && (
+              <Icon
+                icon={fallback.icon}
+                color={fallback.iconColor}
+                fill={fallback.iconFill ? "currentColor" : "none"}
+                size={14}
+                style={{ margin: "-2px 0" }}
+              />
+            )}
+            <Text noWrap>{fallback?.label}</Text>
+          </View>
+        )}
+      </Label>
+    </Menu>
   );
 }
 

@@ -1451,16 +1451,16 @@ function Ke(e, n) {
 	return t.isValidElement(e) && e;
 }
 // src/components/popover/Popover.tsx
-function qe({ ref: e, content: n, isVisible: r, anchor: i = "bottom left", offsetTop: a = 0, noPortal: o, children: s, style: d, ...p }) {
-	let m = u(null), h = u(null);
-	c(e, () => m.current), l(() => {
-		let e = m.current?.closest("#window")?.querySelector("#overlay");
-		if (o && r && m.current && h.current) {
-			let t = m.current.getBoundingClientRect(), n = h.current.getBoundingClientRect(), r = e.getBoundingClientRect();
-			i === "top right" ? (h.current.style.left = `${t.width}px`, h.current.style.top = `${t.top - n.top}px`) : (h.current.style.left = `${t.left + 0 - r.left}px`, h.current.style.top = `${t.bottom + 0 - r.top}px`);
-		} else if (r && m.current && h.current) {
-			let t = m.current.getBoundingClientRect(), n = h.current.getBoundingClientRect(), r = e.getBoundingClientRect();
-			i === "top right" ? (h.current.style.left = `${t.right - r.left}px`, h.current.style.top = `${t.top - 8 - r.top + a}px`) : i === "bottom right" ? (h.current.style.left = `${t.right - n.width}px`, h.current.style.top = `${t.top + t.height + a}px`) : i === "bottom left" && (h.current.style.left = `${t.left + 0 - r.left}px`, h.current.style.top = `${t.bottom + 0 - r.top + a}px`);
+function qe({ ref: e, content: n, isVisible: r, anchor: i = "bottom left", offsetTop: a = 0, noPortal: o, children: s, style: d, onSelect: p, ...m }) {
+	let h = u(null), g = u(null);
+	c(e, () => h.current), l(() => {
+		let e = h.current?.closest("#window")?.querySelector("#overlay");
+		if (o && r && h.current && g.current) {
+			let t = h.current.getBoundingClientRect(), n = g.current.getBoundingClientRect(), r = e.getBoundingClientRect();
+			i === "top right" ? (g.current.style.left = `${t.width}px`, g.current.style.top = `${t.top - n.top}px`) : (g.current.style.left = `${t.left + 0 - r.left}px`, g.current.style.top = `${t.bottom + 0 - r.top}px`);
+		} else if (r && h.current && g.current) {
+			let t = h.current.getBoundingClientRect(), n = g.current.getBoundingClientRect(), r = e.getBoundingClientRect();
+			i === "top right" ? (g.current.style.left = `${t.right - r.left}px`, g.current.style.top = `${t.top - 8 - r.top + a}px`) : i === "bottom right" ? (g.current.style.left = `${t.right - n.width}px`, g.current.style.top = `${t.top + t.height + a}px`) : i === "bottom left" && (g.current.style.left = `${t.left + 0 - r.left}px`, g.current.style.top = `${t.bottom + 0 - r.top + a}px`);
 		}
 	}, [
 		i,
@@ -1468,8 +1468,8 @@ function qe({ ref: e, content: n, isVisible: r, anchor: i = "bottom left", offse
 		o,
 		a
 	]);
-	let g = m.current?.closest("#window")?.querySelector("#overlay"), _ = t.Children.only(s), v = /* @__PURE__ */ (0, K.jsx)(q, {
-		ref: h,
+	let _ = h.current?.closest("#window")?.querySelector("#overlay"), v = t.Children.only(s), y = /* @__PURE__ */ (0, K.jsx)(q, {
+		ref: g,
 		absolute: !0,
 		shadow: !0,
 		fillColor: "content",
@@ -1478,16 +1478,17 @@ function qe({ ref: e, content: n, isVisible: r, anchor: i = "bottom left", offse
 			pointerEvents: "auto",
 			...d
 		},
-		...p,
+		onSelect: p,
 		children: n
 	});
-	return /* @__PURE__ */ (0, K.jsxs)(K.Fragment, { children: [
-		t.isValidElement(_) && t.cloneElement(_, {
-			ref: m,
-			opacityOnPress: !0
+	return console.log("Popover", m), /* @__PURE__ */ (0, K.jsxs)(K.Fragment, { children: [
+		t.isValidElement(v) && t.cloneElement(v, {
+			ref: h,
+			opacityOnPress: !0,
+			...m
 		}),
-		o && r && g && v,
-		!o && r && g && f(v, g)
+		o && r && _ && y,
+		!o && r && _ && f(y, _)
 	] });
 }
 function Y(e) {
@@ -1713,7 +1714,7 @@ function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, fall
 		tooltip: e.tooltip,
 		onSelect: c
 	})).filter((e) => e !== void 0), u = n.flatMap((e) => "options" in e ? e.options : [e]).filter((e) => Array.isArray(t) ? t.includes(e.value) : e.value === t);
-	return /* @__PURE__ */ (0, K.jsx)(q, { children: /* @__PURE__ */ (0, K.jsx)(Y, {
+	return /* @__PURE__ */ (0, K.jsx)(Y, {
 		items: l,
 		offsetTop: 8,
 		anchor: i ? "bottom right" : void 0,
@@ -1756,7 +1757,7 @@ function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, fall
 				})]
 			})
 		})
-	}) });
+	});
 }
 // src/components/form/Form.tsx
 function $e() {}
