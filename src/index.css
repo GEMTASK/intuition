@@ -26,6 +26,9 @@
   --selected-color: oklch(0.96 0.02 238.66);
   --highlight-color: #fff3bf;
   --default-font: "Open Sans";
+
+  --onyx-14px-font-margin: -5px 0 -4px 0;
+  --onyx-12px-font-margin: -4px 0 -4px 0;
 }
 
 :root {
