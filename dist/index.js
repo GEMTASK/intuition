@@ -1682,15 +1682,15 @@ function Ze(e) {
 		...i
 	}), t[8] = s, t[9] = n, t[10] = i, t[11] = c) : c = t[11], c;
 }
-function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, fallback: a, onValueChange: o, ...s }) {
-	let c = (e) => {
+function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, noIcon: a, fallback: o, onValueChange: s, ...c }) {
+	let l = (e) => {
 		if (r) {
 			if (Array.isArray(t)) {
 				let n = t.includes(e) ? t.filter((t) => t !== e) : [...t, e];
-				o?.(n.length === 0 ? void 0 : n);
-			} else e === void 0 ? o?.(e) : o?.([e]);
-		} else e !== t && o?.(e);
-	}, l = n.flatMap((e, r) => "options" in e == 1 ? [
+				s?.(n.length === 0 ? void 0 : n);
+			} else e === void 0 ? s?.(e) : s?.([e]);
+		} else e !== t && s?.(e);
+	}, u = n.flatMap((e, r) => "options" in e == 1 ? [
 		e.divider && r !== 0 && /* @__PURE__ */ (0, K.jsx)(Y.Divider, {}),
 		...e.label ? [/* @__PURE__ */ (0, K.jsx)(Y.Group, { label: e.label })] : [],
 		...e.options.map((e) => /* @__PURE__ */ (0, K.jsx)(Ze, {
@@ -1701,7 +1701,7 @@ function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, fall
 			label: e.label,
 			value: e.value,
 			tooltip: e.tooltip,
-			onSelect: c
+			onSelect: l
 		})),
 		e.divider && r !== n.length - 1 && /* @__PURE__ */ (0, K.jsx)(Y.Divider, {})
 	].filter((e) => e !== !1) : /* @__PURE__ */ (0, K.jsx)(Ze, {
@@ -1712,25 +1712,25 @@ function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, fall
 		label: e.label,
 		value: e.value,
 		tooltip: e.tooltip,
-		onSelect: c
-	})).filter((e) => e !== void 0), u = n.flatMap((e) => "options" in e ? e.options : [e]).filter((e) => Array.isArray(t) ? t.includes(e.value) : e.value === t);
+		onSelect: l
+	})).filter((e) => e !== void 0), d = n.flatMap((e) => "options" in e ? e.options : [e]).filter((e) => Array.isArray(t) ? t.includes(e.value) : e.value === t);
 	return /* @__PURE__ */ (0, K.jsx)(Y, {
-		items: l,
+		items: u,
 		offsetTop: 8,
 		anchor: i ? "bottom right" : void 0,
-		...s,
+		...c,
 		children: /* @__PURE__ */ (0, K.jsx)(rt, {
 			chevron: !0,
 			label: e,
 			flipped: i,
-			children: u.length > 0 ? /* @__PURE__ */ (0, K.jsx)(q, {
+			children: d.length > 0 ? /* @__PURE__ */ (0, K.jsx)(q, {
 				horizontal: !0,
 				spacing: "12px",
-				children: u.map((e) => /* @__PURE__ */ (0, K.jsxs)(q, {
+				children: d.map((e) => /* @__PURE__ */ (0, K.jsxs)(q, {
 					horizontal: !0,
 					spacing: "4px",
 					align: "middle left",
-					children: [e.icon && /* @__PURE__ */ (0, K.jsx)(Me, {
+					children: [e.icon && !a && /* @__PURE__ */ (0, K.jsx)(Me, {
 						icon: e.icon,
 						color: e.iconColor,
 						fill: e.iconFill ? "currentColor" : "none",
@@ -1745,15 +1745,15 @@ function Qe({ label: e, value: t, options: n = [], multiple: r, flipped: i, fall
 				horizontal: !0,
 				spacing: "4px",
 				align: "middle left",
-				children: [a?.icon && /* @__PURE__ */ (0, K.jsx)(Me, {
-					icon: a.icon,
-					color: a.iconColor,
-					fill: a.iconFill ? "currentColor" : "none",
+				children: [o?.icon && /* @__PURE__ */ (0, K.jsx)(Me, {
+					icon: o.icon,
+					color: o.iconColor,
+					fill: o.iconFill ? "currentColor" : "none",
 					size: 14,
 					style: { margin: "-2px 0" }
 				}), /* @__PURE__ */ (0, K.jsx)(J, {
 					noWrap: !0,
-					children: a?.label
+					children: o?.label
 				})]
 			})
 		})

@@ -50,6 +50,7 @@ function Select({
   options = [],
   multiple,
   flipped,
+  noIcon,
   fallback,
   onValueChange,
   ...props
@@ -60,6 +61,7 @@ function Select({
     options?: readonly OptionValue[];
     multiple?: boolean;
     flipped?: boolean;
+    noIcon?: boolean;
     fallback?: OptionValueBase;
     onValueChange?: (value: FieldValue) => void;
   },
@@ -138,7 +140,7 @@ function Select({
           <View horizontal spacing="12px">
             {selectedOptions.map((selectedOption) => (
               <View horizontal key={String(selectedOption.value)} spacing="4px" align="middle left">
-                {selectedOption.icon && (
+                {selectedOption.icon && !noIcon && (
                   <Icon
                     icon={selectedOption.icon}
                     color={selectedOption.iconColor}

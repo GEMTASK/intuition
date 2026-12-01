@@ -13,12 +13,13 @@ type OptionValue = OptionValueBase | {
     label?: React.ComponentProps<typeof Menu.Item>["title"];
     divider?: boolean;
 };
-declare function Select({ label, value, options, multiple, flipped, fallback, onValueChange, ...props }: Delegate<{
+declare function Select({ label, value, options, multiple, flipped, noIcon, fallback, onValueChange, ...props }: Delegate<{
     label?: string;
     value?: FieldValue;
     options?: readonly OptionValue[];
     multiple?: boolean;
     flipped?: boolean;
+    noIcon?: boolean;
     fallback?: OptionValueBase;
     onValueChange?: (value: FieldValue) => void;
 }, typeof Menu, "items" | "children">): import('react').JSX.Element;
