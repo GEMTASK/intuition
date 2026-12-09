@@ -1,9 +1,7 @@
 import type Icon from "./components/icon";
 
 import clients from "./components/desktop/clients";
-
 import Desktop from "./components/desktop";
-import { Menu } from "./components";
 
 import "./App.css";
 

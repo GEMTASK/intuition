@@ -8334,7 +8334,7 @@ var kc = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAYABgAAD/4QDKRXhpZgAATU0AKgA
 })];
 function jc(e, n, r) {
 	let i = e[n];
-	if (console.log("client", i), i) return {
+	if (i) return {
 		...i,
 		client: t.cloneElement(i.client, { args: r })
 	};
@@ -8342,42 +8342,44 @@ function jc(e, n, r) {
 }
 var Mc = [
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: T,
 		title: "Clock",
 		value: "clock",
 		fontWeight: "500"
 	}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: y,
 		title: "Calendar",
 		value: "calendar",
 		fontWeight: "500"
 	}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: v,
 		title: "Calculator",
 		value: "calculator",
 		fontWeight: "600"
 	}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
-		title: "Terminal",
-		value: "terminal",
-		fontWeight: "500"
-	}),
-	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: O,
 		title: "Browser",
 		value: "browser",
 		fontWeight: "500"
 	}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: L,
 		title: "Markdown",
 		value: "markdown",
 		fontWeight: "500"
 	}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: D,
 		title: "Eyes",
 		value: "eyes",
 		fontWeight: "500"
 	}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Divider, {}),
 	/* @__PURE__ */ (0, K.jsx)(Y.Item, {
+		icon: P,
 		title: "Styleguide",
 		value: "styleguide",
 		fontWeight: "500"

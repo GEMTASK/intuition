@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Minimize2Icon } from "lucide-react";
+import { CalculatorIcon, CalendarIcon, ClockIcon, EyeIcon, GlobeIcon, Minimize2Icon, PaletteIcon, PenIcon, TerminalIcon } from "lucide-react";
 
 import View from "../view";
 import Icon from "../icon";
@@ -24,7 +24,7 @@ const desktopMenuItems = [
 
 function startClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
   const client = clients[clientName];
-  console.log("client", client);
+
   if (client) {
     return {
       ...client,
@@ -38,15 +38,15 @@ function startClient(clients: Record<string, Client>, clientName: string, args?:
 }
 
 const utilitiesMenuItems = [
-  <Menu.Item title="Clock" value="clock" fontWeight="500" />,
-  <Menu.Item title="Calendar" value="calendar" fontWeight="500" />,
-  <Menu.Item title="Calculator" value="calculator" fontWeight="600" />,
-  <Menu.Item title="Terminal" value="terminal" fontWeight="500" />,
-  <Menu.Item title="Browser" value="browser" fontWeight="500" />,
-  <Menu.Item title="Markdown" value="markdown" fontWeight="500" />,
-  <Menu.Item title="Eyes" value="eyes" fontWeight="500" />,
+  <Menu.Item icon={ClockIcon} title="Clock" value="clock" fontWeight="500" />,
+  <Menu.Item icon={CalendarIcon} title="Calendar" value="calendar" fontWeight="500" />,
+  <Menu.Item icon={CalculatorIcon} title="Calculator" value="calculator" fontWeight="600" />,
+  // <Menu.Item icon={TerminalIcon} title="Terminal" value="terminal" fontWeight="500" />,
+  <Menu.Item icon={GlobeIcon} title="Browser" value="browser" fontWeight="500" />,
+  <Menu.Item icon={PenIcon} title="Markdown" value="markdown" fontWeight="500" />,
+  <Menu.Item icon={EyeIcon} title="Eyes" value="eyes" fontWeight="500" />,
   <Menu.Divider />,
-  <Menu.Item title="Styleguide" value="styleguide" fontWeight="500" />,
+  <Menu.Item icon={PaletteIcon} title="Styleguide" value="styleguide" fontWeight="500" />,
 ];
 
 //
