@@ -88,7 +88,7 @@ function Popover({
       {content}
     </View>
   );
-  console.log("Popover", props);
+
   return (
     <>
       {React.isValidElement(onlyChild) &&

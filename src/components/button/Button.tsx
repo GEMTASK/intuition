@@ -91,10 +91,11 @@ function Button({
 
   const buttonClassName = [
     styles.Button,
-    (solid || active) && styles.solid,
+    solid && styles.solid,
     primary && styles.primary,
     hover && styles.hover,
     selected && styles.selected,
+    active && styles.active,
     bleed && styles.bleed,
     className,
   ]
