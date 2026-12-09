@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { CalculatorIcon, CalendarIcon, ClockIcon, EyeIcon, GlobeIcon, Minimize2Icon, PaletteIcon, PenIcon, TerminalIcon } from "lucide-react";
+import { CalculatorIcon, CalendarIcon, CircleQuestionMarkIcon, ClockIcon, EyeIcon, GlobeIcon, Minimize2Icon, PaletteIcon, PenIcon, TerminalIcon } from "lucide-react";
 
 import View from "../view";
 import Icon from "../icon";
@@ -19,7 +19,7 @@ type Client = {
 };
 
 const desktopMenuItems = [
-  <Menu.Item title="About Desktop" value="about" fontWeight="500" />
+  <Menu.Item icon={CircleQuestionMarkIcon} title="About Desktop" value="about" fontWeight="500" />
 ];
 
 function startClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
