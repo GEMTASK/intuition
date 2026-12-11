@@ -24,13 +24,13 @@ function About() {
         <Text as="a" href="https://react.dev" target="_blank" textColor="primary" style={linkStyle}>
           react
         </Text>
-        <Text as="a" href="https://github.com/GEMTASK/onyx-ui" target="_blank" textColor="primary" style={linkStyle}>
+        <Text as="a" href="https://github.com/GEMTASK/intuition" target="_blank" textColor="primary" style={linkStyle}>
           lucide-react
         </Text>
-        <Text as="a" href="https://github.com/GEMTASK/onyx-ui" target="_blank" textColor="primary" style={linkStyle}>
-          onyx-ui
+        <Text as="a" href="https://github.com/GEMTASK/intuition" target="_blank" textColor="primary" style={linkStyle}>
+          intuition
         </Text>
-        <Text as="a" href="https://github.com/GEMTASK/onyx-ui" target="_blank" textColor="primary" style={linkStyle}>
+        <Text as="a" href="https://github.com/GEMTASK/intuition" target="_blank" textColor="primary" style={linkStyle}>
           kopi-language
         </Text>
       </View>

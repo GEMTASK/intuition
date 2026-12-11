@@ -72,7 +72,6 @@ function Desktop({
     const id = crypto.randomUUID();
 
     setWindows((windows) => [...windows, { id, ...client }]);
-
     setOrderedWindowIds((orderedWindowIds) => [...orderedWindowIds, id]);
   };
 
