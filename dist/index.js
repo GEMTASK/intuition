@@ -8676,7 +8676,7 @@ function Rc() {
 					}),
 					/* @__PURE__ */ (0, K.jsx)(J, {
 						as: "a",
-						href: "https://github.com/GEMTASK/onyx-ui",
+						href: "https://github.com/GEMTASK/intuition",
 						target: "_blank",
 						textColor: "primary",
 						style: Lc,
@@ -8684,15 +8684,15 @@ function Rc() {
 					}),
 					/* @__PURE__ */ (0, K.jsx)(J, {
 						as: "a",
-						href: "https://github.com/GEMTASK/onyx-ui",
+						href: "https://github.com/GEMTASK/intuition",
 						target: "_blank",
 						textColor: "primary",
 						style: Lc,
-						children: "onyx-ui"
+						children: "intuition"
 					}),
 					/* @__PURE__ */ (0, K.jsx)(J, {
 						as: "a",
-						href: "https://github.com/GEMTASK/onyx-ui",
+						href: "https://github.com/GEMTASK/intuition",
 						target: "_blank",
 						textColor: "primary",
 						style: Lc,
